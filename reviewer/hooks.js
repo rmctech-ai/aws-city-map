@@ -15,7 +15,10 @@ window.HOOKS = [
   ['OpEx (operational expense)', 'Your monthly AWS bill', '"pay for what you use", "variable", "monthly"'],
   ['TCO (total cost of ownership)', 'Server + power + cooling + space + staff + licenses + downtime, compared with AWS', '"total cost of ownership", "compare on-premises with cloud", "business case"', 'evaluator'],
   ['Migration Evaluator', 'Builds the business case from your real on-premises usage', '"build a migration business case", "projected cost"', 'evaluator'],
-  ['Pricing Calculator', 'Estimate the monthly cost of an architecture before you build it', '"estimate", "before migrating", "forecast a new workload"', 'pricingcalc']] },
+  ['Pricing Calculator', 'Estimate the monthly cost of an architecture before you build it', '"estimate", "before migrating", "forecast a new workload"', 'pricingcalc'],
+  ['BYOL vs license included', 'BYOL: reuse your own Windows/SQL Server licenses (often on Dedicated Hosts). License included: the licence is built into the hourly price.', '"existing licenses", "bring your own license" vs "no separate license to buy"', 'licensemanager'],
+  ['Rightsizing', 'An m5.4xlarge running at 5% CPU becomes an m5.large', '"match size to actual need", "over-provisioned", "lower cost"', 'computeoptimizer'],
+  ['Benefits of automation', 'CloudFormation builds the same environment in minutes, with no human mistakes', '"reduce manual work", "consistent", "repeatable", "fewer errors"', 'cloudformation']] },
 { id: 'qual', dom: 1, t: 'Scalability vs elasticity vs high availability vs fault tolerance', m: 'Scalable = CAN grow. Elastic = grows AND shrinks by itself. Highly available = quick recovery. Fault tolerant = no interruption at all.', r: [
   ['Scalability', 'The app can handle 10× more users if you add capacity', '"handle growth", "increase capacity"'],
   ['Elasticity', 'Auto Scaling adds servers at 9 AM and removes them at night', '"automatically", "match demand", "scale in and out", "unpredictable traffic"', 'autoscaling'],
@@ -40,7 +43,7 @@ window.HOOKS = [
   ['Performance efficiency', 'Use Lambda or the right instance type; CloudFront for global users', '"right resource type", "serverless", "go global in minutes", "experiment more often"', 'lambda'],
   ['Cost optimization', 'Right-size, Savings Plans, turn off idle dev servers at night', '"pay only for what you use", "right-size", "analyze spend"', 'costexplorer'],
   ['Sustainability', 'Graviton instances, high utilisation, delete unused data', '"environmental impact", "carbon footprint", "energy efficiency"']] },
-{ id: 'caf', dom: 1, t: 'Cloud Adoption Framework (CAF): 6 perspectives', m: 'Business side: Business, People, Governance ("BPG"). Technical side: Platform, Security, Operations ("PSO"). Journey: Envision → Align → Launch → Scale.', r: [
+{ id: 'caf', dom: 1, t: 'Cloud Adoption Framework (CAF): 6 perspectives', m: 'Business side: Business, People, Governance ("BPG"). Technical side: Platform, Security, Operations ("PSO"). Journey: Envision → Align → Launch → Scale. Business outcomes AWS lists: reduced business risk, improved ESG performance, increased revenue, increased operational efficiency.', r: [
   ['Business', 'Show how the cloud increases revenue and cuts cost', '"business case", "ROI", "business outcomes"'],
   ['People', 'Train staff and plan the culture change', '"training", "skills gap", "change management", "organization structure"'],
   ['Governance', 'Manage risk, budgets and the project portfolio', '"risk management", "program management", "align IT with business"'],
@@ -68,6 +71,9 @@ window.HOOKS = [
   ['IAM group', 'A "Developers" group with one policy for all developers', '"same permissions for many users" (groups can\'t contain groups)'],
   ['IAM role', 'An EC2 instance that needs to read S3; access from another account', '"temporary credentials", "EC2 needs access to S3", "cross-account"'],
   ['IAM policy', 'JSON: Allow s3:GetObject on one bucket', '"permissions document", "least privilege"'],
+  ['AWS managed vs customer managed policy', 'AWS managed: ready-made (e.g. ReadOnlyAccess). Customer managed: your own custom JSON for exact least privilege.', '"ready-made by AWS" vs "custom", "fine-grained"'],
+  ['Password policy + credential storage', 'Require 14+ characters and rotation; keep app secrets in Secrets Manager or Parameter Store, never in code', '"password requirements", "store credentials securely", "access keys"'],
+  ['Federation', 'Staff sign in with their company Microsoft/Google account instead of new IAM users', '"federated", "existing corporate identities", "SAML", "single sign-on"', 'identitycenter'],
   ['Root user', 'Only for root tasks: close the account, change root email or password', '"enable MFA on root", "don\'t create root access keys", "lock it away"'],
   ['MFA', 'Password + code from a phone app or security key', '"extra layer of sign-in security"'],
   ['IAM Access Analyzer / credential report', 'Find resources shared outside the account; list users and key ages', '"unused access", "audit credentials"']] },
@@ -77,7 +83,8 @@ window.HOOKS = [
   ['IAM Identity Center', 'Staff sign in once and pick which account to open', '"single sign-on", "workforce identities", "multiple accounts"', 'identitycenter'],
   ['Amazon Cognito', 'Customers of your mobile app sign up and sign in', '"users of a web or mobile app", "social sign-in"', 'cognito'],
   ['AWS Control Tower', 'Sets up a secure multi-account landing zone for you', '"landing zone", "set up multi-account environment quickly"', 'controltower'],
-  ['AWS RAM', 'Share a subnet or Transit Gateway with another account', '"share resources across accounts"', 'ram']] },
+  ['AWS RAM', 'Share a subnet or Transit Gateway with another account', '"share resources across accounts"', 'ram'],
+  ['AWS Directory Service', 'A managed Microsoft Active Directory in AWS', '"Active Directory", "Microsoft AD", "domain join"', 'directoryservice']] },
 { id: 'detect', dom: 2, t: 'Detection services: who finds what', m: 'GuardDuty DETECTS threats. Inspector SCANS for vulnerabilities. Macie FINDS personal data. Detective INVESTIGATES. Security Hub COLLECTS everything.', r: [
   ['Amazon GuardDuty', 'Alerts on crypto-mining or API calls from a malicious IP', '"threat detection", "malicious activity", "unusual API calls", "compromised"', 'guardduty'],
   ['Amazon Inspector', 'Finds a vulnerable package (CVE) on EC2 or in a container image', '"vulnerabilities", "CVE", "software scanning", "network exposure"', 'inspector'],
@@ -108,7 +115,8 @@ window.HOOKS = [
 /* ---------------- DOMAIN 3 · TECHNOLOGY & SERVICES ---------------- */
 { id: 'global', dom: 3, t: 'Global infrastructure', m: 'Picture a country: Regions are cities, AZs are separate districts in each city, edge locations are corner stores close to customers.', r: [
   ['Region', 'ap-southeast-1 (Singapore): pick by laws, latency, services and price', '"data residency", "compliance with local laws", "closest to users"'],
-  ['Availability Zone', 'One or more data centers, separate power and network; Regions have 3+', '"high availability", "deploy across multiple AZs", "isolated"'],
+  ['Availability Zone', 'One or more data centers, separate power and network; Regions have 3+. AZs share no single point of failure.', '"high availability", "deploy across multiple AZs", "isolated", "no single point of failure"'],
+  ['Multiple Regions', 'Run a copy in Tokyo in case Singapore fails; keep EU data in the EU', '"disaster recovery", "business continuity", "low latency for users abroad", "data sovereignty"'],
   ['Edge location', 'CloudFront caches images near Manila users', '"cache content close to users", "lower latency", "CDN"', 'cloudfront'],
   ['Local Zone', 'AWS compute closer to a big city for single-digit-ms latency', '"single-digit millisecond latency", "near a metro area"'],
   ['AWS Outposts', 'AWS racks inside your own data center', '"run AWS services on premises", "low latency to on-premises"', 'outposts']] },
@@ -117,6 +125,7 @@ window.HOOKS = [
   ['AWS Lambda', 'Resize each photo uploaded to S3', '"serverless", "event-driven", "run code without provisioning servers", "up to 15 minutes"', 'lambda'],
   ['Amazon ECS / EKS', 'Run Docker microservices; EKS if you use Kubernetes', '"containers", "Docker", "Kubernetes"', 'ecs'],
   ['AWS Fargate', 'Run containers without managing any EC2', '"serverless containers", "no servers to manage"', 'fargate'],
+  ['Amazon ECR', 'Store your Docker images so ECS/EKS can pull them', '"container image registry", "store Docker images"', 'ecr'],
   ['Elastic Beanstalk', 'Upload a Python web app; AWS handles servers, scaling and load balancing', '"deploy quickly", "developers just upload code", "PaaS"', 'beanstalk'],
   ['Amazon Lightsail', 'A small WordPress site at a fixed monthly price', '"simple", "predictable monthly price", "beginners"', 'lightsail'],
   ['AWS Batch', 'Thousands of overnight rendering jobs', '"batch processing", "job queue"', 'batch']] },
@@ -136,8 +145,8 @@ window.HOOKS = [
   ['Amazon EBS', 'The boot disk of an EC2 instance (same AZ)', '"block storage", "attached to one EC2", "persistent volume"', 'ebs'],
   ['Instance store', 'Very fast scratch disk that is lost when the instance stops', '"temporary", "ephemeral", "cache, buffers"'],
   ['Amazon EFS', 'Many Linux web servers share one folder', '"shared file system", "multiple EC2 instances", "Linux", "NFS"', 'efs'],
-  ['Amazon FSx', 'Windows file shares, or Lustre for HPC', '"Windows file server", "SMB", "high-performance computing"', 'fsx'],
-  ['Storage Gateway', 'On-premises servers save files that land in S3', '"hybrid storage", "on-premises access to cloud storage"', 'storagegateway'],
+  ['Amazon FSx', 'Windows file shares for an office (FSx for Windows File Server). FSx for Lustre is out of scope.', '"Windows file server", "SMB", "Active Directory", "fully managed file system"', 'fsx'],
+  ['Storage Gateway', 'On-premises servers save files that land in S3, with a local cache of recent files', '"hybrid storage", "cached file system", "on-premises access to cloud storage"', 'storagegateway'],
   ['AWS Backup', 'One backup plan for EBS, RDS, DynamoDB and EFS', '"centralize backups", "backup policies"', 'backup']] },
 { id: 's3', dom: 3, t: 'The S3 storage class ladder', m: 'Hot → cold → frozen. The less you touch it, the cheaper it is to store and the slower or pricier it is to get back.', r: [
   ['S3 Standard', 'Website images opened every day', '"frequently accessed"', 's3'],
@@ -156,6 +165,7 @@ window.HOOKS = [
   ['Amazon Redshift', 'Analyse years of sales data with SQL', '"data warehouse", "analytics", "OLAP", "petabyte"', 'redshift'],
   ['Amazon Neptune', 'Friend-of-a-friend recommendations', '"graph database", "relationships", "social network"', 'neptune'],
   ['Amazon DocumentDB', 'Move a MongoDB app to a managed service', '"MongoDB compatible", "JSON documents"', 'docdb'],
+  ['Database on EC2 vs managed database', 'On EC2 you install, patch and back up the database yourself (full control). RDS/Aurora: AWS does that for you.', '"full control of the database OS" → EC2; "reduce administration", "managed" → RDS/Aurora', 'rds'],
   ['RDS Multi-AZ vs read replica', 'Multi-AZ = standby for failover. Read replica = extra copies for reading.', '"failover / availability" → Multi-AZ; "read-heavy / performance" → read replica', 'rds']] },
 { id: 'net', dom: 3, t: 'Networking: inside the VPC', m: 'VPC = your private neighbourhood. Public subnet has a door to the internet (Internet Gateway). Private subnet goes out only through a NAT Gateway.', r: [
   ['Amazon VPC', 'Your own private network inside AWS', '"isolated network", "logically isolated section"', 'vpc'],
@@ -185,15 +195,15 @@ window.HOOKS = [
   ['Amazon EMR', 'Process petabytes with Apache Spark', '"Hadoop", "Spark", "big data framework"', 'emr'],
   ['Amazon Quick (was QuickSight)', 'Sales dashboard for managers', '"business intelligence", "dashboards", "visualizations"', 'quicksight'],
   ['Amazon OpenSearch Service', 'Search a product catalogue; analyse logs', '"search", "log analytics", "Elasticsearch"', 'opensearch']] },
-{ id: 'ai', dom: 3, t: 'AI and machine learning', m: 'Build your own model → SageMaker AI. Use a foundation model / generative AI → Bedrock. Ready-made AI for one job → the named service.', r: [
+{ id: 'ai', dom: 3, t: 'AI and machine learning', m: 'Build your own model → SageMaker AI. Generative AI assistant → Amazon Q. Ready-made AI for one job → the named service (Rekognition, Textract, Comprehend, Lex, Polly, Transcribe, Translate).', r: [
   ['Amazon SageMaker AI', 'Data scientists build, train and deploy a custom model', '"build, train and deploy ML models", "data scientists"', 'sagemaker'],
-  ['Amazon Bedrock', 'Add a chatbot using Claude or other foundation models through an API', '"generative AI", "foundation models", "LLM via API"', 'bedrock'],
+  ['Amazon Bedrock (not on the v1.3 in-scope list)', 'Use Claude or other foundation models through an API', '"generative AI", "foundation models" (know the one-liner only)', 'bedrock'],
   ['Amazon Q', 'An AI assistant for employees or developers', '"generative AI assistant", "answer questions about company data"', 'q'],
   ['Amazon Rekognition', 'Detect faces or objects in photos and video', '"image and video analysis", "facial recognition"', 'rekognition'],
   ['Amazon Textract', 'Pull fields out of scanned invoices and forms', '"extract text and data from documents", "OCR", "forms"', 'textract'],
   ['Amazon Comprehend', 'Find sentiment in customer reviews', '"natural language processing", "sentiment", "key phrases"', 'comprehend'],
   ['Transcribe / Polly / Translate', 'Speech → text / text → speech / one language → another', '"speech to text" / "text to speech" / "translate"', 'transcribe'],
-  ['Amazon Lex / Kendra', 'A chatbot / intelligent search over company documents', '"conversational interface, chatbot" / "enterprise search"', 'lex']] },
+  ['Amazon Lex', 'A chatbot that understands voice and text', '"conversational interface", "chatbot", "voice bot"', 'lex']] },
 { id: 'mgmt', dom: 3, t: 'Ways to manage and deploy', m: 'Click → Console. Type → CLI. Code → SDK. Template → CloudFormation (or CDK). Fleet operations → Systems Manager.', r: [
   ['AWS Management Console', 'Click through the web interface', '"graphical", "browser"', 'console'],
   ['AWS CLI', 'aws s3 ls from a terminal or script', '"command line", "automate with scripts"', 'cli'],
@@ -203,23 +213,28 @@ window.HOOKS = [
   ['AWS Systems Manager', 'Patch 200 servers; Session Manager instead of SSH', '"manage fleets", "patching", "run commands", "no SSH"', 'ssm'],
   ['CodePipeline / CodeBuild', 'Every git push builds, tests and deploys automatically', '"CI/CD", "build and test code"', 'codepipeline'],
   ['AWS Health Dashboard', 'Shows AWS events affecting YOUR resources', '"AWS service issues affecting my account", "scheduled maintenance"', 'health'],
-  ['AWS X-Ray', 'Trace a slow request across microservices', '"trace requests", "debug distributed applications"', 'xray']] },
-{ id: 'migtools', dom: 3, t: 'Migration and transfer tools', m: 'Servers → Application Migration Service. Databases → DMS (+ SCT if the engine changes). Huge data, slow internet → Snowball. Online file copy → DataSync.', r: [
+  ['AWS X-Ray', 'Trace a slow request across microservices', '"trace requests", "debug distributed applications"', 'xray'],
+  ['AWS Service Catalog', 'Staff may only launch the approved, pre-built products', '"approved catalog", "self-service with governance"', 'servicecatalog'],
+  ['AWS License Manager', 'Track how many SQL Server licenses you use', '"manage software licenses", "BYOL compliance"', 'licensemanager'],
+  ['AWS Well-Architected Tool', 'Answer questions about your workload and get a list of risks per pillar', '"review a workload against best practices"', 'watool']] },
+{ id: 'migtools', dom: 3, t: 'Migration and transfer tools', m: 'Servers → Application Migration Service. Databases → DMS (+ SCT if the engine changes). Business case → Migration Evaluator. Track it all → Migration Hub.', r: [
   ['Application Migration Service', 'Lift-and-shift 50 servers to EC2', '"rehost", "lift-and-shift servers"', 'mgn'],
-  ['Database Migration Service (DMS)', 'Move Oracle to RDS while the source keeps running', '"migrate databases", "minimal downtime"', 'dms'],
+  ['Database Migration Service (DMS)', 'Move Oracle to RDS while the source keeps running (ongoing database replication, then cut over)', '"migrate databases", "minimal downtime", "database replication"', 'dms'],
   ['Schema Conversion Tool (SCT)', 'Convert an Oracle schema to PostgreSQL', '"different database engines", "heterogeneous migration"', 'sct'],
-  ['AWS Snow family (Snowball Edge)', 'Ship 80 TB on a device because the internet is too slow', '"terabytes to petabytes", "limited bandwidth", "offline transfer", "edge computing"', 'snow'],
-  ['AWS DataSync', 'Copy a file server to S3/EFS over the network', '"online data transfer", "automate data movement"'],
+  ['AWS Snow family (not on the v1.3 in-scope list)', 'Ship 80 TB on a device because the internet is too slow', '"terabytes to petabytes", "limited bandwidth", "offline transfer", "edge computing"', 'snow'],
+  ['AWS DataSync (not on the v1.3 in-scope list)', 'Copy a file server to S3/EFS over the network', '"online data transfer", "automate data movement"'],
   ['Migration Hub / Application Discovery Service', 'Track migrations; discover what servers you have', '"track migration progress" / "discover on-premises servers"', 'migrationhub']] },
 { id: 'dr', dom: 3, t: 'Disaster recovery strategies', m: 'Cheapest/slowest → most expensive/fastest: Backup & restore → Pilot light → Warm standby → Multi-site active-active. RPO = data you can lose. RTO = time you can be down.', r: [
   ['Backup and restore', 'Restore from snapshots in another Region; hours of downtime', '"lowest cost", "hours", "restore from backups"', 'backup'],
   ['Pilot light', 'Only the database is replicated; servers start when needed', '"core components running", "minimal"', 'drs'],
   ['Warm standby', 'A small, always-running copy that scales up in a disaster', '"scaled-down", "always running", "minutes"'],
   ['Multi-site active-active', 'Full copies in two Regions serving traffic', '"near-zero downtime", "most expensive", "active-active"'],
+  ['AWS Elastic Disaster Recovery', 'Continuously replicates your servers to AWS so you can recover in minutes', '"replicate servers", "fast recovery", "minimal data loss"', 'drs'],
   ['RPO vs RTO', 'RPO 5 min = lose at most 5 min of data. RTO 1 h = back up within 1 hour.', '"how much data loss" → RPO; "how long to recover" → RTO']] },
 { id: 'enduser', dom: 3, t: 'End-user, front-end and business services', m: 'These are quick one-liners: match the noun in the question to the service.', r: [
   ['Amazon WorkSpaces', 'Virtual Windows desktops for remote staff', '"virtual desktop", "DaaS"', 'workspaces'],
   ['Amazon AppStream 2.0', 'Stream one desktop application to a browser', '"stream applications"', 'appstream'],
+  ['Amazon WorkSpaces Secure Browser', 'Staff open internal websites in a secure, managed browser', '"secure browser access to internal websites"', 'workspaces'],
   ['Amazon Connect', 'A cloud contact center for customer calls', '"call center", "contact center"', 'connect'],
   ['Amazon SES', 'Send order-confirmation emails', '"send email", "marketing email"', 'ses'],
   ['AWS Amplify', 'Build and host a web or mobile front end quickly', '"full-stack web and mobile apps"', 'amplify'],
@@ -232,7 +247,9 @@ window.HOOKS = [
   ['Reserved Instances', 'A database that runs 24/7 for 3 years', '"steady state", "always on", "specific instance type"', 'ec2'],
   ['Spot Instances', 'Overnight video rendering that can restart', '"can be interrupted", "fault-tolerant", "batch", "up to 90% off"', 'ec2'],
   ['Dedicated Hosts', 'Server software licensed per CPU socket', '"bring your own license", "server-bound license", "compliance"', 'ec2'],
-  ['Dedicated Instances', 'Your instances on hardware not shared with other customers', '"single-tenant hardware" (without host-level control)', 'ec2']] },
+  ['Dedicated Instances', 'Your instances on hardware not shared with other customers', '"single-tenant hardware" (without host-level control)', 'ec2'],
+  ['On-Demand Capacity Reservations', 'Guarantee 10 instances in one AZ for a launch day, no long-term commitment', '"guarantee capacity", "specific AZ", "no term commitment"', 'ec2'],
+  ['RI flexibility + Organizations', 'Regional Linux RIs fit any size in the same family; in an organization with consolidated billing, unused RI discounts are shared with other accounts', '"size flexibility", "RI sharing across accounts"', 'organizations']] },
 { id: 'costtools', dom: 4, t: 'Cost management tools', m: 'BEFORE building → Pricing Calculator. WARN me → Budgets. LOOK BACK → Cost Explorer. EVERY line item → Cost and Usage Report. FIX waste → Trusted Advisor / Compute Optimizer.', r: [
   ['Pricing Calculator', 'Estimate the cost of a new architecture', '"estimate before migrating"', 'pricingcalc'],
   ['AWS Budgets', 'Email me when spend is forecast to pass $20', '"alert me when", "forecast exceeds", "threshold"', 'budgets'],
@@ -242,7 +259,8 @@ window.HOOKS = [
   ['Compute Optimizer', 'Says your m5.2xlarge could be an m5.large', '"over-provisioned", "right-size"', 'computeoptimizer'],
   ['Cost allocation tags', 'Tag resources project=invoiceiq to see its cost', '"track costs by project or department"']] },
 { id: 'billing', dom: 4, t: 'Billing basics', m: 'Pay for compute, storage and data going OUT. Data coming IN is free. Organizations gives one bill and volume discounts.', r: [
-  ['Data transfer', 'Uploading to AWS is free; downloads and cross-Region traffic cost money', '"data transfer in is free", "out to the internet costs"'],
+  ['Data transfer', 'Into AWS: free. Out to the internet: charged. Region to Region: charged. Between AZs: small charge. Within one AZ (private IP): free.', '"data transfer in is free", "out to the internet costs", "inter-Region"'],
+  ['Storage tiers pricing', 'Colder S3 classes cost less to store but charge for retrieval', '"lower storage cost, retrieval fee"', 's3'],
   ['Consolidated billing (Organizations)', 'Five accounts, one bill, combined volume discounts, shared RIs', '"one bill for multiple accounts", "volume pricing discounts"', 'organizations'],
   ['Free Tier', 'Always free (e.g. Lambda requests), 12-month free, short trials', '"free tier", "no cost to try"'],
   ['AWS Marketplace', 'Buy a third-party firewall or software by the hour', '"third-party software", "buy and deploy software"', 'marketplace'],
@@ -254,7 +272,13 @@ window.HOOKS = [
   ['Unified Operations', 'A whole dedicated team; critical in 5 minutes', '"mission-critical", "dedicated team"', 'support'],
   ['Trusted Advisor', 'Checks cost, security, fault tolerance, performance, service limits (and operational excellence)', '"best-practice recommendations"', 'trustedadvisor'],
   ['AWS re:Post, Knowledge Center, docs', 'Community Q&A and official answers', '"community forum", "self-help"'],
-  ['AWS Professional Services / Partner Network', 'Experts or partner companies who help you migrate or build', '"consulting", "find a partner", "AWS Partner"']] }
+  ['AWS Professional Services / solutions architects', 'AWS experts who help you plan, migrate or design', '"AWS experts", "consulting", "architecture guidance"'],
+  ['AWS Partner Network (APN)', 'ISVs sell software; system integrators (SIs) build and migrate for you. Partners get training and certification, events and volume discounts.', '"find a partner", "ISV", "system integrator", "partner benefits"'],
+  ['AWS Marketplace', 'Buy third-party software, including security tools, with cost management, governance and entitlement built in', '"third-party products", "security software", "entitlement"', 'marketplace'],
+  ['AWS Support Center', 'Open and track support cases', '"open a support case"', 'support'],
+  ['AWS Health Dashboard + Health API', 'See AWS events affecting your resources; the API feeds them into your own tools', '"service events", "scheduled maintenance", "programmatic health"', 'health'],
+  ['AWS Trust & Safety team', 'Report an AWS resource used for spam, phishing or attacks', '"report abuse", "AWS resources used maliciously"'],
+  ['Security and technical docs', 'Security Center, Security Blog, Knowledge Center, Prescriptive Guidance, whitepapers', '"where to find security information", "best-practice guidance"']] }
 ];
 
 /* Domain focus: every topic of a domain, with every place you can study it. */
