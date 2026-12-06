@@ -283,14 +283,14 @@ window.HOOKS = [
 
 /* Domain focus: every topic of a domain, with every place you can study it. */
 window.DOMAINS = [
-  { n: 1, t: 'Cloud Concepts', pct: 24, days: 'Day 2', key: 'concepts', topics: [
+  { n: 1, t: 'Cloud Concepts', pct: 24, days: 'Day 2', tl: [1,2,3,15,16,17,18], key: 'concepts', topics: [
     ['Benefits of cloud and cloud economics (CapEx/OpEx, TCO)', ['concepts'], '01', ['pricingcalc', 'evaluator'], ['adv', 'econ']],
     ['Scalability, elasticity, high availability; vertical vs horizontal', ['concepts', 'elb'], '01', ['autoscaling'], ['qual', 'scale']],
     ['Service models (IaaS, PaaS, SaaS) and deployment models', ['concepts'], '01', ['beanstalk', 'outposts'], ['models']],
     ['Well-Architected Framework: 6 pillars and design principles', ['design', 'best'], '04', ['watool'], ['wa']],
     ['Cloud Adoption Framework and the 7 Rs of migration', ['migrate'], '03', ['mgn', 'evaluator'], ['caf', '7r']]],
     deck: 'Core concepts', explorer: ['wellarchitected-explorer', 'Well-Architected Explorer'] },
-  { n: 2, t: 'Security & Compliance', pct: 30, days: 'Days 3–4', key: 'security', topics: [
+  { n: 2, t: 'Security & Compliance', pct: 30, days: 'Days 3–4', tl: [9,14,19,20,21], key: 'security', topics: [
     ['Shared responsibility model', ['shared'], '05', [], ['srm']],
     ['IAM: users, groups, roles, policies, root user, MFA', ['iam'], '06', ['iam'], ['iam']],
     ['Many accounts: Organizations, SCPs, Identity Center, Cognito, Control Tower', ['iam'], '06', ['organizations', 'identitycenter', 'cognito'], ['iam2']],
@@ -299,7 +299,7 @@ window.DOMAINS = [
     ['Encryption and secrets: KMS, CloudHSM, Secrets Manager, ACM', ['security'], '07', ['kms', 'secretsmanager'], ['crypt']],
     ['Logging and compliance: CloudTrail, Config, CloudWatch, Artifact', ['monitoring', 'security'], '08', ['cloudtrail', 'config', 'artifact'], ['logs']]],
     deck: 'Security & identity', explorer: ['iam-explorer', 'IAM Explorer'] },
-  { n: 3, t: 'Cloud Technology & Services', pct: 34, days: 'Days 5–7', key: 'tech', topics: [
+  { n: 3, t: 'Cloud Technology & Services', pct: 34, days: 'Days 5–7', tl: [4,6,7,8,10,13,22,23,24,25,26,27,28], key: 'tech', topics: [
     ['Global infrastructure: Regions, AZs, edge, Local Zones, Outposts', ['global'], '02', ['cloudfront', 'outposts'], ['global']],
     ['Compute and EC2 instance families', ['ec2', 'containers', 'serverless'], '09', ['ec2', 'lambda', 'fargate'], ['compute', 'ec2types']],
     ['Load balancing and Auto Scaling', ['elb'], '09', ['elb', 'autoscaling'], ['elb', 'scale']],
@@ -311,7 +311,7 @@ window.DOMAINS = [
     ['Migration tools and disaster recovery', ['migrate', 'dr'], '03', ['dms', 'snow'], ['migtools', 'dr']],
     ['Management, monitoring, IaC and CI/CD; end-user services', ['monitoring', 'cicd', 'cli'], '15', ['cloudformation', 'ssm'], ['mgmt', 'enduser']]],
     deck: 'Compute, Storage, Database, Networking, Analytics & AI/ML', explorer: ['vpc-explorer', 'VPC Explorer'] },
-  { n: 4, t: 'Billing, Pricing & Support', pct: 12, days: 'Day 8', key: 'billing', topics: [
+  { n: 4, t: 'Billing, Pricing & Support', pct: 12, days: 'Day 8', tl: [11,12,29,30,31], key: 'billing', topics: [
     ['Pricing models: On-Demand, Savings Plans, RIs, Spot, Dedicated', ['billing'], '16', ['ec2'], ['price']],
     ['Cost tools: Pricing Calculator, Budgets, Cost Explorer, CUR, Trusted Advisor', ['billing'], '16', ['budgets', 'costexplorer', 'pricingcalc'], ['costtools']],
     ['Billing basics: data transfer, consolidated billing, Free Tier, Marketplace', ['billing'], '16', ['organizations', 'marketplace'], ['billing']],
