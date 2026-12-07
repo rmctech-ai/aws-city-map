@@ -134,7 +134,8 @@ window.HOOKS = [
   ['Compute optimized (c)', 'Game servers, batch processing, scientific modelling', '"high-performance processors", "compute-intensive"'],
   ['Memory optimized (r, x)', 'In-memory databases, real-time big data', '"large data sets in memory"'],
   ['Storage optimized (i, d)', 'High-IOPS local storage for data warehousing', '"high sequential read/write", "IOPS"'],
-  ['Accelerated computing (p, g)', 'Machine learning training, graphics', '"GPU", "machine learning", "hardware accelerators"']] },
+  ['Accelerated computing (p, g)', 'Machine learning training, graphics', '"GPU", "machine learning", "hardware accelerators"'],
+  ['Placement groups (Tutorials Dojo extra)', 'Cluster = close together for low latency; Spread = on separate hardware so one failure hits only one; Partition = groups of racks for big distributed systems', '"low-latency between instances" → cluster; "reduce correlated failure" → spread']] },
 { id: 'elb', dom: 3, t: 'Load balancing and Auto Scaling', m: 'ELB spreads traffic. Auto Scaling changes how many servers there are. Together = elastic and highly available.', r: [
   ['Application Load Balancer', 'Send /api to one group of servers and /images to another', '"HTTP/HTTPS", "layer 7", "path-based routing"', 'elb'],
   ['Network Load Balancer', 'Millions of TCP connections with ultra-low latency, static IP', '"TCP/UDP", "layer 4", "extreme performance"', 'elb'],
@@ -144,6 +145,7 @@ window.HOOKS = [
   ['Amazon S3', 'Store photos, backups, a static website', '"object storage", "unlimited", "11 nines durability", "static website"', 's3'],
   ['Amazon EBS', 'The boot disk of an EC2 instance (same AZ)', '"block storage", "attached to one EC2", "persistent volume"', 'ebs'],
   ['Instance store', 'Very fast scratch disk that is lost when the instance stops', '"temporary", "ephemeral", "cache, buffers"'],
+  ['EBS volume types', 'SSD: gp3 (general purpose, most workloads), io2 (Provisioned IOPS, busy databases). HDD: st1 (throughput, big sequential data), sc1 (cold, cheapest)', '"highest IOPS" → io2; "general purpose" → gp3; "big data, logs" → st1; "infrequent, lowest cost" → sc1', 'ebs'],
   ['Amazon EFS', 'Many Linux web servers share one folder', '"shared file system", "multiple EC2 instances", "Linux", "NFS"', 'efs'],
   ['Amazon FSx', 'Windows file shares for an office (FSx for Windows File Server). FSx for Lustre is out of scope.', '"Windows file server", "SMB", "Active Directory", "fully managed file system"', 'fsx'],
   ['Storage Gateway', 'On-premises servers save files that land in S3, with a local cache of recent files', '"hybrid storage", "cached file system", "on-premises access to cloud storage"', 'storagegateway'],
