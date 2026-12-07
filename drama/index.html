@@ -27,12 +27,21 @@ main{max-width:1060px;margin:0 auto;padding:14px}
 /* the "screen" */
 .screen{position:relative;aspect-ratio:16/9;max-height:62vh;width:100%;background:radial-gradient(ellipse at 30% 20%,#1c2a44,#070a10 70%);border-radius:14px;overflow:hidden;border:1px solid var(--line);color:#f2f5fa}
 [data-theme=light] .screen{background:radial-gradient(ellipse at 30% 20%,#ffffff,#dfe6f2 75%);color:#121826}
+.cast{position:absolute;top:10px;left:12px;display:flex;gap:6px;z-index:3;flex-wrap:wrap}
+.cast span{font-size:12px;font-weight:700;padding:3px 9px;border-radius:99px;background:rgba(0,0,0,.35);opacity:.45;transition:all .25s;border:1px solid transparent}
+[data-theme=light] .cast span{background:rgba(255,255,255,.8)}
+.cast span.on{opacity:1;transform:scale(1.08)}
+.cast [data-w=NAR].on{color:var(--nar);border-color:var(--nar)}.cast [data-w=ROSA].on{color:var(--rosa);border-color:var(--rosa)}.cast [data-w=MIGS].on{color:var(--migs);border-color:var(--migs)}
+.nm{font-weight:800;margin-right:5px}.nm.NAR{color:#ffc766}.nm.ROSA{color:#ff9ccc}.nm.MIGS{color:#7fd6ff}
+.mem i{display:block;font-style:normal;font-weight:500;font-size:.72em;opacity:.85;margin-top:4px}
+.vpanel{margin-top:10px}.vrow{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:6px 0}.vrow b{min-width:110px}.vrow select{max-width:100%;flex:1}
+.qtools{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:12px}
 .who{position:absolute;top:12px;left:14px;font-size:13px;font-weight:700;letter-spacing:.06em;padding:3px 10px;border-radius:99px;background:rgba(0,0,0,.35);z-index:3}
 [data-theme=light] .who{background:rgba(255,255,255,.8)}
 .who.NAR{color:var(--nar)}.who.ROSA{color:var(--rosa)}.who.MIGS{color:var(--migs)}
 .sc{position:absolute;top:12px;right:14px;font-size:12px;opacity:.7;z-index:3}
-.vis{position:absolute;inset:44px 5% 92px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:10px}
-.vis.in>*{animation:rise .55s ease both}.vis.in>*:nth-child(2){animation-delay:.12s}.vis.in>*:nth-child(3){animation-delay:.24s}
+.vis{position:absolute;inset:46px 5% 96px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:10px}
+.vis.in>*{animation:rise .55s ease both}.vis.in>.qa{animation:none}.vis.in>*:nth-child(2){animation-delay:.12s}.vis.in>*:nth-child(3){animation-delay:.24s}
 @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 .emo{font-size:clamp(44px,9vw,88px);line-height:1;animation:bob 3s ease-in-out infinite}
 @keyframes bob{50%{transform:translateY(-6px)}}
@@ -63,7 +72,7 @@ main{max-width:1060px;margin:0 auto;padding:14px}
 .subs[data-mode=en] .tl,.subs[data-mode=tl] .en,.subs[data-mode=off] p{display:none}
 .bigplay{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:12px;background:rgba(5,8,14,.72);z-index:5;cursor:pointer;color:#fff;border:0;width:100%;font:inherit}
 .bigplay b{font-size:60px;line-height:1}.bigplay span{font-size:15px;opacity:.85}
-@media(max-width:640px){.screen{aspect-ratio:3/4;max-height:none}.vis{inset:44px 4% 104px}.sc{display:none}.lst b{min-width:40%}.mem{padding:10px 12px}}
+@media(max-width:640px){.screen{aspect-ratio:9/16;max-height:none}.pr span{font-size:10.5px;padding:2px 7px}.vis{gap:7px}.mem{font-size:15px}.vis{inset:70px 4% 110px}.sc{display:none}.lst b{min-width:40%}.mem{padding:10px 12px}}
 .bar{height:6px;background:var(--line);border-radius:3px;margin:10px 0 8px;cursor:pointer;position:relative}
 .bar i{position:absolute;left:0;top:0;bottom:0;background:var(--acc);border-radius:3px;transition:width .3s}
 .ctl{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
@@ -96,7 +105,7 @@ footer{max-width:1060px;margin:10px auto 30px;padding:0 14px;font-size:12px;colo
 <main>
   <div class="eps" id="eps"></div>
   <div class="screen" id="screen">
-    <div class="who" id="who"></div><div class="sc" id="sc"></div>
+    <div class="cast" id="cast"><span data-w="NAR">🎙️ Narrator</span><span data-w="ROSA">👩 Aling Rosa</span><span data-w="MIGS">🧑‍💻 Migs</span></div><div class="sc" id="sc"></div>
     <div class="vis" id="vis"></div>
     <div class="subs" id="subs" data-mode="both"><p class="en" id="sen"></p><br><p class="tl" id="stl"></p></div>
     <button class="bigplay" id="big" type="button"><b>▶</b><span id="bigtxt">Play episode</span></button>
@@ -107,16 +116,18 @@ footer{max-width:1060px;margin:10px auto 30px;padding:0 14px;font-size:12px;colo
     <button class="btn" id="play" type="button" title="Play / pause (space)">▶ Play</button>
     <button class="btn" id="next" type="button" title="Next scene (→)">⏭</button>
     <button class="btn" id="rep" type="button" title="Replay this scene (R)">↺ Replay</button>
-    <select class="btn" id="speed" title="Speed"><option value="1">1×</option><option value="1.25">1.25×</option><option value="1.5">1.5×</option></select>
+    <select class="btn" id="speed" title="Speed"><option value="0.85">0.85× slower</option><option value="1">1× normal</option><option value="1.25">1.25×</option><option value="1.5">1.5×</option></select>
     <select class="btn" id="sub" title="Subtitles"><option value="both">Subtitles: EN + TL</option><option value="en">Subtitles: EN</option><option value="tl">Subtitles: TL</option><option value="off">Subtitles: off</option></select>
     <button class="btn on" id="voice" type="button" title="Narration on/off">🔊 Voice</button>
+    <button class="btn" id="vbtn" type="button" title="Choose the three voices">🎭 Voices</button>
     <span class="sp"></span>
     <a class="btn lnk" id="open" href="#" target="_blank" rel="noopener" hidden>🧠 Open in Reviewer</a>
   </div>
+  <div class="card vpanel" id="vpanel" hidden><h3>🎭 Choose the three voices</h3><p class="note">Pick a different voice for each character. Microsoft Edge has the most natural voices: look for "Natural" or "Online", including the English (Philippines) voices Rosa and James.</p><div id="vrows"></div></div>
   <p class="note" id="vnote"></p>
   <div class="cols">
     <div class="card"><h3>Scenes</h3><ol class="scl" id="scl"></ol></div>
-    <div class="card quiz" id="quiz"><h3>3-question check</h3><p class="note">Answer after the episode. Your score is saved on this device.</p><div id="qz"></div></div>
+    <div class="card quiz" id="quiz"><h3 id="qh">Domain check</h3><p class="note">Answer after the episode. Each answer is checked right away. Your best score is saved on this device.</p><div id="qz"></div></div>
   </div>
 </main>
 <footer>A warm-up for your 10-day plan, not a replacement: watch the episode, then do the day's practice questions. Narration uses your browser's built-in voice. Original content; video-lesson format inspired by Protocol Explorer (Dilum Sanjaya).</footer>
@@ -125,6 +136,7 @@ footer{max-width:1060px;margin:10px auto 30px;padding:0 14px;font-size:12px;colo
 (()=>{
 const $=id=>document.getElementById(id);
 const PLAN=[[1,'Ang Paglipat sa Cloud','Domain 1 · Cloud Concepts'],[2,'Sino ang Bantay?','Domain 2 · Security & Compliance'],[3,'Ang Bodega at ang Makina','Domain 3 · Compute & Storage'],[4,'Mga Daan at Listahan','Domain 3 · Databases & Networking'],[5,'Ang Matalinong Tindahan','Domain 3 · AI, analytics, integration, management'],[6,'Magkano ang Bill?','Domain 4 · Billing, Pricing & Support'],[7,'Trap Night','All domains · look-alike traps']];
+const NAME={NAR:'Narrator',ROSA:'Rosa',MIGS:'Migs'};
 const KEY='rmc-drama-v1';
 let st={};try{st=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
@@ -135,119 +147,177 @@ const setThemeBtn=()=>{$('theme').textContent=document.documentElement.dataset.t
 setThemeBtn();
 $('theme').onclick=()=>{const n=document.documentElement.dataset.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=n;try{localStorage.setItem('rmc-theme',n)}catch(e){}setThemeBtn();};
 
-/* episode picker */
+/* episodes */
 const byN=n=>EPISODES.find(e=>e.n===n);
 let ep=byN(+(new URLSearchParams(location.search).get('ep'))||0)||EPISODES[0];
 function renderEps(){
   $('eps').innerHTML=PLAN.map(([n,t,d])=>{const e=byN(n),s=st[`ep${n}`];
-    return `<button type="button" class="ep${e===ep?' cur':''}" data-ep="${n}" ${e?'':'disabled'}><b>Ep ${n} · ${esc(t)}</b><span>${esc(d)}</span>${e?(s&&s.done?`<div class="done">✓ watched${s.quiz!=null?` · quiz ${s.quiz}/3`:''}</div>`:''):'<div class="note">coming soon</div>'}</button>`}).join('');
+    return `<button type="button" class="ep${e===ep?' cur':''}" data-ep="${n}" ${e?'':'disabled'}><b>Ep ${n} · ${esc(t)}</b><span>${esc(d)}</span>${e?(s&&(s.done||s.best!=null)?`<div class="done">${s.done?'✓ watched':''}${s.best!=null?` · best ${s.best}/${e.quiz.length}`:''}</div>`:''):'<div class="note">coming soon</div>'}</button>`}).join('');
 }
 $('eps').onclick=e=>{const b=e.target.closest('[data-ep]');if(!b||b.disabled)return;const x=byN(+b.dataset.ep);if(x&&x!==ep){stop();ep=x;history.replaceState(null,'','?ep='+x.n);load(0);}};
 
-/* voice */
-const synth=window.speechSynthesis;let voices=[];
-const pickVoices=()=>{voices=synth?synth.getVoices():[];};
-if(synth){pickVoices();synth.onvoiceschanged=pickVoices;}
-const enVoice=()=>voices.find(v=>/en[-_](PH)/i.test(v.lang))||voices.find(v=>/en[-_]US/i.test(v.lang)&&/Google|Natural|Online/i.test(v.name))||voices.find(v=>/^en/i.test(v.lang));
-const PITCH={NAR:1,ROSA:1.3,MIGS:.85};
-let voiceOn=!!synth, speed=1, sub=st.sub||'both';
-if(!synth){$('voice').classList.remove('on');$('voice').disabled=true;$('vnote').textContent='Your browser has no built-in voice, so scenes advance on a timer with subtitles.';}
-$('sub').value=sub;$('subs').dataset.mode=sub;
+/* speech text: say acronyms letter by letter, keep the subtitles as written */
+const SAY=[[/12\.12/g,'twelve twelve'],[/\bAWS\b/g,'A W S'],[/\bEC2\b/g,'E C 2'],[/\bRDS\b/g,'R D S'],[/\bTCO\b/g,'T C O'],[/\bBYOL\b/g,'B Y O L'],[/\bIaaS\b/g,'I A A S'],[/\bPaaS\b/g,'P A A S'],[/\bSaaS\b/g,'sass'],[/\bCAF\b/g,'C A F'],[/\bDMS\b/g,'D M S'],[/\bSCT\b/g,'S C T'],[/\bCPU\b/g,'C P U'],[/\bESG\b/g,'E S G'],[/\bMulti-AZ\b/g,'multi A Z'],[/\bMySQL\b/g,'my S Q L'],[/\bCROPS\b/g,'crops'],[/\bIT\b/g,'I T'],[/\bGB\b/g,'gigabytes'],[/\bCapEx\b/g,'cap ex'],[/\bOpEx\b/g,'op ex'],[/\bVMs\b/g,'V Ms'],[/\bkakanin\b/g,'kaka neen'],[/\bTita\b/g,'Teeta']];
+const spoken=t=>SAY.reduce((x,[r,w])=>x.replace(r,w),t);
+/* split into short chunks: whole sentences, and long sentences at commas, so no browser cuts them off */
+function chunks(t){
+  const out=[];
+  t.split(/(?<=[.!?])\s+/).forEach(sen=>{
+    if(sen.length<=150){out.push(sen);return;}
+    let cur='';sen.split(/(?<=[,;:])\s+/).forEach(p=>{if(cur&&(cur+' '+p).length>150){out.push(cur);cur=p;}else cur=cur?cur+' '+p:p;});
+    if(cur)out.push(cur);
+  });
+  return out.filter(Boolean);
+}
+function items(lines){
+  const res=[];
+  lines.forEach(([who,en,tl])=>{
+    const E=chunks(en),T=tl.split(/(?<=[.!?])\s+/).filter(Boolean);
+    E.forEach((c,k)=>{const a=Math.floor(k*T.length/E.length),b=Math.max(a+1,Math.floor((k+1)*T.length/E.length));
+      res.push({who,en:c,tl:k<E.length-1||b<T.length?T.slice(a,b).join(' '):T.slice(a).join(' ')});});
+  });
+  return res;
+}
 
-/* player state */
+/* voices: three different speakers */
+const synth=window.speechSynthesis;let voices=[];
+const FEM=/female|aria|jenny|zira|samantha|karen|moira|tessa|fiona|victoria|susan|hazel|libby|sonia|natasha|rosa|ava|allison|emma|michelle|serena|kate|catherine|joanna|salli|kimberly|ivy|clara|emily|nicole|olivia|sara|ana\b|jessa|luna|nancy|amber|ashley|cora|elizabeth|jane|maisie|molly|neerja|leah|yan/i;
+const MAL=/\bmale\b|guy|david|mark|daniel|alex\b|fred|ryan|george|james|christopher|eric|roger|thomas|andrew|brian|arthur|oliver|aaron|rishi|liam|william|steffan|matthew|justin|joey|tony|davis|jason|brandon|christian|connor|elliot|ethan|kai|prabhat|wayne|mitchell|duncan/i;
+const sex=v=>FEM.test(v.name)?'f':MAL.test(v.name)?'m':'?';
+const qual=v=>(/natural|online|neural/i.test(v.name)?4:0)+(/google/i.test(v.name)?2:0)+(/en[-_]PH/i.test(v.lang)?3:0)+(/en[-_](US|GB)/i.test(v.lang)?1:0);
+let VC={};
+function pickVoices(){
+  voices=synth?synth.getVoices().filter(v=>/^en/i.test(v.lang)):[];
+  if(!voices.length)return;
+  const saved=st.vc||{},find=n=>voices.find(v=>v.name===n);
+  const best=(pred,not)=>voices.filter(v=>pred(v)&&!not.includes(v)).sort((a,b)=>qual(b)-qual(a))[0];
+  let rosa=find(saved.ROSA)||voices.find(v=>/rosa/i.test(v.name)&&/PH/i.test(v.lang))||best(v=>sex(v)==='f',[]);
+  let migs=find(saved.MIGS)||voices.find(v=>/james/i.test(v.name)&&/PH/i.test(v.lang))||best(v=>sex(v)==='m',[rosa]);
+  let nar=find(saved.NAR)||best(v=>sex(v)==='m'&&!/PH/i.test(v.lang),[rosa,migs])||best(v=>sex(v)!=='?',[rosa,migs])||best(()=>true,[rosa,migs]);
+  const any=voices.slice().sort((a,b)=>qual(b)-qual(a))[0];
+  VC={NAR:nar||any,ROSA:rosa||any,MIGS:migs||any};
+  renderVoicePanel();
+}
+const PITCHSAME={NAR:1,ROSA:1.35,MIGS:.8};
+const pitch=w=>{const v=VC[w];const shared=Object.keys(VC).some(k=>k!==w&&VC[k]===v);return shared?PITCHSAME[w]:1;};
+function renderVoicePanel(){
+  $('vrows').innerHTML=['NAR','ROSA','MIGS'].map(w=>`<div class="vrow"><b>${{NAR:'🎙️ Narrator',ROSA:'👩 Aling Rosa',MIGS:'🧑‍💻 Migs'}[w]}</b><select class="btn" data-vw="${w}">${voices.map(v=>`<option ${VC[w]===v?'selected':''}>${esc(v.name)}</option>`).join('')}</select><button class="btn" type="button" data-vt="${w}">▶ Test</button></div>`).join('');
+  const n=new Set(Object.values(VC)).size;
+  $('vnote').textContent=n<3?`Your browser offers ${n===1?'only one English voice':'only two different English voices'}, so the characters also differ by pitch. Microsoft Edge has more natural voices.`:'';
+}
+$('vrows').onchange=e=>{const w=e.target.dataset.vw;if(!w)return;VC[w]=voices.find(v=>v.name===e.target.value);st.vc=Object.assign(st.vc||{},{[w]:e.target.value});save();renderVoicePanel();};
+$('vrows').onclick=e=>{const w=e.target.dataset.vt;if(!w)return;stop();const u=new SpeechSynthesisUtterance({NAR:'This is the narrator of AWS Exam Drama.',ROSA:'Hello! I am Aling Rosa, and I sell pasalubong online.',MIGS:'Hi Teeta! I am Migs, and I am studying A W S.'}[w]);u.voice=VC[w];u.lang=VC[w].lang;u.pitch=pitch(w);u.rate=rate(w);synth.speak(u);};
+$('vbtn').onclick=()=>{$('vpanel').hidden=!$('vpanel').hidden;};
+if(synth){pickVoices();synth.onvoiceschanged=pickVoices;}
+
+let voiceOn=!!synth,speed=+(st.speed||1),sub=st.sub||'both';
+const rate=w=>(w==='NAR'?.9:.95)*speed;
+if(!synth){$('voice').classList.remove('on');$('voice').disabled=true;$('vbtn').disabled=true;$('vnote').textContent='Your browser has no built-in voice, so scenes advance on a timer with subtitles.';}
+$('sub').value=sub;$('subs').dataset.mode=sub;$('speed').value=String(speed);
+
+/* player */
 let i=0,playing=false,token=0,timer=null;
 const S=()=>ep.scenes[i];
 function visual(v){
+  const H=(t,sz)=>`<h2 class="vh" style="font-size:clamp(${sz||'17px,2.8vw,28px'})">${esc(t)}</h2>`;
   switch(v.t){
     case 'title':return `<div class="emo">${v.e||''}</div><p class="vs">${esc(v.h)}</p><h2 class="vh">${esc(v.s)}</h2>`;
-    case 'big':return `<div class="emo">${v.e||''}</div><h2 class="vh">${esc(v.h)}</h2>${v.s?`<p class="vs">${esc(v.s)}</p>`:''}`;
-    case 'memory':return `<h2 class="vh" style="font-size:clamp(18px,3vw,30px)">${esc(v.h)}</h2><div class="mem"><small>MEMORY LINE · PANGTANDA</small>${esc(v.m)}</div>${v.p?`<div class="pr">${v.p.map(x=>`<span>${esc(x)}</span>`).join('')}</div>`:''}`;
-    case 'chips':return `<h2 class="vh" style="font-size:clamp(18px,3vw,30px)">${esc(v.h)}</h2><div class="chips">${v.c.map((c,k)=>`<span class="chip" style="animation-delay:${.25+k*.35}s">${esc(c)}</span>`).join('')}</div>`;
+    case 'big':return `${v.e?`<div class="emo"${v.c?' style="font-size:clamp(34px,6vw,60px)"':''}>${v.e}</div>`:''}${v.c?H(v.h):`<h2 class="vh">${esc(v.h)}</h2>`}${v.s?`<p class="vs">${esc(v.s)}</p>`:''}${v.c?`<div class="chips">${v.c.map((c,k)=>`<span class="chip" style="animation-delay:${.4+k*.35}s">${esc(c)}</span>`).join('')}</div>`:''}`;
+    case 'memory':return `${H(v.h,'18px,3vw,30px')}<div class="mem"><small>MEMORY LINE · PANGTANDA</small>${esc(v.m)}${v.s?`<i>In simple words: ${esc(v.s)}</i>`:''}</div>${v.p?`<div class="pr">${v.p.map(x=>`<span>${esc(x)}</span>`).join('')}</div>`:''}`;
     case 'vs':return `<div class="vsbox"><div><b>${esc(v.a[0])}</b><i>${esc(v.a[1])}</i><em>${esc(v.a[2])}</em></div><span class="vsx">VS</span><div><b>${esc(v.b[0])}</b><i>${esc(v.b[1])}</i><em>${esc(v.b[2])}</em></div></div>`;
-    case 'list':return `<h2 class="vh" style="font-size:clamp(17px,2.8vw,28px)">${esc(v.h)}</h2><div class="lst">${v.r.map((r,k)=>`<div style="animation-delay:${.2+k*.3}s"><b>${esc(r[0])}</b><span>${esc(r[1])}</span></div>`).join('')}</div>`;
+    case 'list':return `${H(v.h)}<div class="lst">${v.r.map((r,k)=>`<div style="animation-delay:${.2+k*.3}s"><b>${esc(r[0])}</b><span>${esc(r[1])}</span></div>`).join('')}</div>`;
     case 'question':return `<p class="vs">❓ QUICK QUESTION</p><div class="qq">${esc(v.q)}</div><div class="cd" id="cd"></div><div class="qa" id="qa">✔ ${esc(v.a)}</div>`;
   }
   return '';
 }
+const label=v=>v.t==='vs'?`${v.a[0]} vs ${v.b[0]}`:v.t==='question'?'❓ '+v.q:v.t==='title'?v.s:v.h;
+function showLine(it){
+  $('sen').innerHTML=it?`<span class="nm ${it.who}">${NAME[it.who]}:</span>${esc(it.en)}`:'';
+  $('stl').textContent=it?it.tl:'';
+  [...$('cast').children].forEach(c=>c.classList.toggle('on',!!it&&c.dataset.w===it.who));
+}
 function render(){
   const s=S();
-  $('who').className='who '+s.who;$('who').textContent={NAR:'🎙️ NARRATOR',ROSA:'👩 ALING ROSA',MIGS:'🧑‍💻 MIGS'}[s.who];
   $('sc').textContent=`${ep.sub} · scene ${i+1}/${ep.scenes.length}`;
   const v=$('vis');v.classList.remove('in');v.innerHTML=visual(s.v);void v.offsetWidth;v.classList.add('in');
-  $('sen').textContent=sent(s.en.split('...')[0])[0]||'';$('stl').textContent=sent(s.tl.split('...')[0])[0]||'';
+  showLine(items(s.l)[0]);
   $('barf').style.width=((i+1)/ep.scenes.length*100)+'%';
   if(s.link){$('open').hidden=false;$('open').href=s.link;}else $('open').hidden=true;
   [...$('scl').children].forEach((li,k)=>li.classList.toggle('cur',k===i));
-  const cur=$('scl').children[i],box=$('scl');if(cur&&(cur.offsetTop<box.scrollTop||cur.offsetTop>box.scrollTop+box.clientHeight-30))box.scrollTop=cur.offsetTop-box.offsetTop-40;
-}
-function say(text,who,my){
-  return new Promise(res=>{
-    if(my!==token)return res(false);
-    const words=text.split(/\s+/).length;
-    if(!voiceOn){timer=setTimeout(()=>res(my===token),Math.max(1600,words*380/speed));return;}
-    const u=new SpeechSynthesisUtterance(text);const v=enVoice();if(v)u.voice=v;u.lang=v?v.lang:'en-US';
-    u.rate=.95*speed;u.pitch=PITCH[who]||1;
-    let done=false;const fin=()=>{if(done)return;done=true;clearTimeout(guard);res(my===token)};
-    u.onend=fin;u.onerror=fin;
-    const guard=setTimeout(fin,words*700/speed+4000); /* some browsers never fire onend */
-    synth.speak(u);
-  });
+  const cur=$('scl').children[i],box=$('scl');if(cur)box.scrollTop=cur.offsetTop-box.offsetTop-60;
 }
 const wait=(ms,my)=>new Promise(r=>{timer=setTimeout(()=>r(my===token),ms)});
-const sent=t=>(t.match(/[^.!?]+[.!?]*/g)||[t]).map(x=>x.trim()).filter(Boolean);
-async function speakPart(en,tl,who,my){
-  const E=sent(en),T=sent(tl||'');
-  for(let k=0;k<E.length;k++){
-    const a=Math.floor(k*T.length/E.length),b=Math.floor((k+1)*T.length/E.length);
-    $('sen').textContent=E[k];$('stl').textContent=T.slice(a,Math.max(b,a+1)).join(' ');
-    if(!await say(E[k],who,my))return false;
-  }
-  return true;
+/* queue every chunk at once: the subtitle changes the moment each chunk starts speaking */
+function speak(list,my){
+  if(!voiceOn)return (async()=>{for(const it of list){if(my!==token)return false;showLine(it);if(!await wait(Math.max(1600,it.en.split(/\s+/).length*420/speed),my))return false;}return true;})();
+  return new Promise(res=>{
+    let ended=false;const end=ok=>{if(ended)return;ended=true;clearTimeout(guard);res(ok&&my===token);};
+    const words=list.reduce((n,it)=>n+it.en.split(/\s+/).length,0);
+    const guard=setTimeout(()=>end(true),words*700/speed+8000);
+    list.forEach((it,k)=>{
+      const u=new SpeechSynthesisUtterance(spoken(it.en)),v=VC[it.who];
+      if(v){u.voice=v;u.lang=v.lang;}else u.lang='en-US';
+      u.rate=rate(it.who);u.pitch=pitch(it.who);
+      u.onstart=()=>{if(my===token)showLine(it);};
+      u.onerror=e=>{if(e.error==='interrupted'||e.error==='canceled')end(false);else if(k===list.length-1)end(true);};
+      if(k===list.length-1)u.onend=()=>end(true);
+      try{synth.speak(u);}catch(err){end(true);}
+    });
+  });
 }
 async function playScene(){
   const my=++token;const s=S();render();
-  const en=s.en.split('...'),tl=s.tl.split('...');
-  if(!await speakPart(en[0],tl[0],s.who,my))return;
-  if(en.length>1){
-    for(let c=3;c>0;c--){if($('cd'))$('cd').textContent=c;if(!await wait(1000,my))return;}
+  if(voiceOn){synth.cancel();if(!await wait(120,my))return;}
+  if(!await speak(items(s.l),my))return;
+  if(s.a){
+    for(let c=5;c>0;c--){if($('cd'))$('cd').textContent=c;if(!await wait(1000,my))return;}
     if($('cd'))$('cd').textContent='';if($('qa'))$('qa').classList.add('show');
-    if(!await speakPart(en[1],tl[1],s.who,my))return;
+    if(!await speak(items(s.a),my))return;
   }
-  if(!await wait(700/speed,my))return;
-  if(i<ep.scenes.length-1){i++;playScene();}
-  else{playing=false;syncBtn();st[ep.id]=Object.assign(st[ep.id]||{},{done:true});save();renderEps();$('bigtxt').textContent='Replay episode · then take the 3-question check below';$('big').hidden=false;$('quiz').scrollIntoView({behavior:'smooth',block:'start'});}
+  if(!await wait(900/speed,my))return;
+  if(i<ep.scenes.length-1){i++;st[ep.id]=Object.assign(st[ep.id]||{},{at:i});save();playScene();}
+  else{playing=false;syncBtn();st[ep.id]=Object.assign(st[ep.id]||{},{done:true,at:0});save();renderEps();showLine(null);$('bigtxt').textContent='Replay the episode · or take the Domain check below';$('big').hidden=false;$('quiz').scrollIntoView({behavior:'smooth',block:'start'});}
 }
 function stop(){token++;clearTimeout(timer);if(synth)synth.cancel();playing=false;syncBtn();}
 function syncBtn(){$('play').textContent=playing?'⏸ Pause':'▶ Play';}
 function go(n,auto){n=Math.max(0,Math.min(ep.scenes.length-1,n));stop();i=n;st[ep.id]=Object.assign(st[ep.id]||{},{at:i});save();
   if(auto){playing=true;syncBtn();$('big').hidden=true;playScene();}else render();}
-function toggle(){if(playing){stop();}else{playing=true;syncBtn();$('big').hidden=true;playScene();}}
-$('big').onclick=()=>{if(i===ep.scenes.length-1&&st[ep.id]&&st[ep.id].done)i=0;toggle();};
+function toggle(){if(playing)stop();else{playing=true;syncBtn();$('big').hidden=true;playScene();}}
+$('big').onclick=toggle;
 $('play').onclick=toggle;
 $('prev').onclick=()=>go(i-1,playing);$('next').onclick=()=>go(i+1,playing);$('rep').onclick=()=>go(i,true);
-$('speed').onchange=e=>{speed=+e.target.value;if(playing)go(i,true);};
+$('speed').onchange=e=>{speed=+e.target.value;st.speed=speed;save();setLen();if(playing)go(i,true);};
 $('sub').onchange=e=>{sub=e.target.value;$('subs').dataset.mode=sub;st.sub=sub;save();};
 $('voice').onclick=()=>{voiceOn=!voiceOn;$('voice').classList.toggle('on',voiceOn);$('voice').textContent=voiceOn?'🔊 Voice':'🔇 Voice off';if(playing)go(i,true);};
 $('bar').onclick=e=>{const r=$('bar').getBoundingClientRect();go(Math.floor((e.clientX-r.left)/r.width*ep.scenes.length),playing);};
 $('scl').onclick=e=>{const li=e.target.closest('li');if(li)go(+li.dataset.i,true);};
-document.addEventListener('keydown',e=>{if(/INPUT|SELECT|TEXTAREA/.test(e.target.tagName))return;
+document.addEventListener('keydown',e=>{if(/INPUT|SELECT|TEXTAREA|BUTTON/.test(e.target.tagName)&&e.key===' ')return;if(/INPUT|SELECT|TEXTAREA/.test(e.target.tagName))return;
   if(e.key===' '){e.preventDefault();toggle();}else if(e.key==='ArrowRight')go(i+1,playing);else if(e.key==='ArrowLeft')go(i-1,playing);else if(e.key==='r'||e.key==='R')go(i,true);});
+let mins=0;
+function setLen(){const w=ep.scenes.reduce((n,s)=>n+[...s.l,...(s.a||[])].reduce((m,l)=>m+l[1].split(/\s+/).length,0),0);
+  mins=Math.round(w/(150*.93*speed)+ep.scenes.length*1.4/60+ep.scenes.filter(s=>s.a).length*5/60);}
 
-/* quiz */
+/* domain check: options shuffled each try */
+function shuffle(a){a=a.slice();for(let k=a.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[a[k],a[j]]=[a[j],a[k]];}return a;}
 function renderQuiz(){
-  const ans={};
-  $('qz').innerHTML=ep.quiz.map((q,k)=>`<div class="qn">${k+1}. ${esc(q.q)}</div>${q.o.map((o,j)=>`<label><input type="radio" name="q${k}" value="${j}"> ${esc(o)}</label>`).join('')}<p class="why" id="why${k}" hidden></p>`).join('')+'<p class="note" id="qs"></p>';
-  $('qz').onchange=e=>{const m=e.target.name.match(/^q(\d+)$/);if(!m)return;const k=+m[1],q=ep.quiz[k],j=+e.target.value;
+  const Q=ep.quiz,ans={},ord=Q.map(q=>shuffle(q.o.map((_,j)=>j)));
+  $('qh').textContent=`Domain ${ep.dom} check · ${Q.length} questions`;
+  const prev=st[ep.id]||{};
+  $('qz').innerHTML=Q.map((q,k)=>`<div class="qn">${k+1}. ${esc(q.q)}</div>${ord[k].map(j=>`<label><input type="radio" name="q${k}" value="${j}"> ${esc(q.o[j])}</label>`).join('')}<p class="why" id="why${k}" hidden></p>`).join('')
+    +`<div class="qtools"><b id="qs">Answered 0/${Q.length}</b><button class="btn" type="button" id="qr">↺ Try again (shuffled)</button>${prev.best!=null?`<span class="note">Best so far: ${prev.best}/${Q.length}</span>`:''}</div>`;
+  const tally=()=>{const n=Object.keys(ans).length,sc=Q.filter((q,x)=>ans[x]===q.a).length;
+    $('qs').textContent=n<Q.length?`Answered ${n}/${Q.length} · ${sc} correct`:`Score: ${sc}/${Q.length} (${Math.round(sc/Q.length*100)}%). ${sc/Q.length>=.8?'Ang galing! You are ready for this domain.':'Replay the scenes for the ones you missed, then try again.'}`;
+    if(n===Q.length){const s=st[ep.id]=Object.assign(st[ep.id]||{},{last:sc});s.best=Math.max(s.best||0,sc);save();renderEps();}};
+  $('qz').onchange=e=>{const m=e.target.name&&e.target.name.match(/^q(\d+)$/);if(!m)return;const k=+m[1],q=Q[k],j=+e.target.value;
     if(ans[k]!=null)return;ans[k]=j;
     $('qz').querySelectorAll(`input[name=q${k}]`).forEach(x=>{x.disabled=true;const l=x.parentNode;if(+x.value===q.a)l.classList.add('ok');else if(+x.value===j)l.classList.add('no');});
-    const w=$('why'+k);w.hidden=false;w.textContent=(j===q.a?'✔ Correct. ':'✘ Not quite. ')+q.why;
-    if(Object.keys(ans).length===ep.quiz.length){const sc=ep.quiz.filter((q,x)=>ans[x]===q.a).length;$('qs').textContent=`Score: ${sc}/${ep.quiz.length}. ${sc===3?'Ang galing! On to the next episode.':'Replay the scenes for the ones you missed.'}`;st[ep.id]=Object.assign(st[ep.id]||{},{quiz:sc,done:true});save();renderEps();}
-  };
+    const w=$('why'+k);w.hidden=false;w.textContent=(j===q.a?'✔ Correct. ':'✘ Not quite. ')+q.why;tally();};
+  $('qr').onclick=()=>{renderQuiz();$('quiz').scrollIntoView({block:'start'});};
 }
 function load(at){
-  $('scl').innerHTML=ep.scenes.map((s,k)=>`<li data-i="${k}"><small>${k+1}</small>${esc(s.v.t==='vs'?s.v.a[0]+' vs '+s.v.b[0]:s.v.h&&s.v.t!=='title'?s.v.h:(s.v.q?'❓ '+s.v.q:s.v.s||s.v.h))}</li>`).join('');
-  i=Math.min(at||0,ep.scenes.length-1);renderEps();renderQuiz();render();
-  $('bigtxt').textContent=i>0?`Resume from scene ${i+1}`:`Play Episode ${ep.n} · ${ep.title[0]} (about 12 min)`;$('big').hidden=false;
+  $('scl').innerHTML=ep.scenes.map((s,k)=>`<li data-i="${k}"><small>${k+1}</small>${esc(label(s.v))}</li>`).join('');
+  i=Math.min(at||0,ep.scenes.length-1);setLen();renderEps();renderQuiz();render();showLine(null);
+  $('bigtxt').textContent=i>0?`Resume from scene ${i+1}`:`Play Episode ${ep.n} · ${ep.title[0]} (about ${mins} min)`;$('big').hidden=false;
 }
 load((st[ep.id]&&st[ep.id].at)||0);
 })();
