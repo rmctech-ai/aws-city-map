@@ -40,7 +40,7 @@ main{max-width:1060px;margin:0 auto;padding:14px}
 [data-theme=light] .who{background:rgba(255,255,255,.8)}
 .who.NAR{color:var(--nar)}.who.ROSA{color:var(--rosa)}.who.MIGS{color:var(--migs)}
 .sc{position:absolute;top:12px;right:14px;font-size:12px;opacity:.7;z-index:3}
-.vis{position:absolute;inset:46px 5% 96px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:10px}
+.vis{position:absolute;inset:46px 5% 118px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:10px}
 .vis.in>*{animation:rise .55s ease both}.vis.in>.qa{animation:none}.vis.in>*:nth-child(2){animation-delay:.12s}.vis.in>*:nth-child(3){animation-delay:.24s}
 @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 .emo{font-size:clamp(44px,9vw,88px);line-height:1;animation:bob 3s ease-in-out infinite}
@@ -67,8 +67,9 @@ main{max-width:1060px;margin:0 auto;padding:14px}
 .qa.show{opacity:1}
 .cd{font-size:28px;font-weight:900;color:var(--acc)}
 .subs{position:absolute;left:4%;right:4%;bottom:12px;text-align:center;z-index:3}
-.subs p{display:inline-block;margin:2px 0;padding:3px 10px;border-radius:6px;background:rgba(0,0,0,.62);color:#fff;font-size:clamp(12px,1.8vw,17px);line-height:1.35;max-width:100%}
-.subs p.tl{color:#ffd27a;font-size:clamp(11px,1.6vw,15px)}
+.subs{--fs:1.25}.subs[data-size=m]{--fs:1}.subs[data-size=xl]{--fs:1.5}
+.subs p{display:inline-block;margin:2px 0;padding:4px 12px;border-radius:8px;background:rgba(0,0,0,.82);color:#fff;font-weight:600;font-size:calc(var(--fs) * clamp(13px,1.8vw,18px));line-height:1.35;max-width:100%;text-shadow:0 1px 2px #000}
+.subs p.tl{color:#ffd27a;font-weight:500;font-size:calc(var(--fs) * clamp(12px,1.6vw,16px))}
 .subs[data-mode=en] .tl,.subs[data-mode=tl] .en,.subs[data-mode=off] p{display:none}
 .bigplay{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:12px;background:rgba(5,8,14,.72);z-index:5;cursor:pointer;color:#fff;border:0;width:100%;font:inherit}
 .bigplay b{font-size:60px;line-height:1}.bigplay span{font-size:15px;opacity:.85}
@@ -118,6 +119,7 @@ footer{max-width:1060px;margin:10px auto 30px;padding:0 14px;font-size:12px;colo
     <button class="btn" id="rep" type="button" title="Replay this scene (R)">↺ Replay</button>
     <select class="btn" id="speed" title="Speed"><option value="0.85">0.85× slower</option><option value="1">1× normal</option><option value="1.25">1.25×</option><option value="1.5">1.5×</option></select>
     <select class="btn" id="sub" title="Subtitles"><option value="both">Subtitles: EN + TL</option><option value="en">Subtitles: EN</option><option value="tl">Subtitles: TL</option><option value="off">Subtitles: off</option></select>
+    <select class="btn" id="subsz" title="Subtitle size"><option value="m">Text: medium</option><option value="l">Text: large</option><option value="xl">Text: extra large</option></select>
     <button class="btn on" id="voice" type="button" title="Narration on/off">🔊 Voice</button>
     <button class="btn" id="vbtn" type="button" title="Choose the three voices">🎭 Voices</button>
     <span class="sp"></span>
@@ -157,7 +159,7 @@ function renderEps(){
 $('eps').onclick=e=>{const b=e.target.closest('[data-ep]');if(!b||b.disabled)return;const x=byN(+b.dataset.ep);if(x&&x!==ep){stop();ep=x;history.replaceState(null,'','?ep='+x.n);load(0);}};
 
 /* speech text: say acronyms letter by letter, keep the subtitles as written */
-const SAY=[[/12\.12/g,'twelve twelve'],[/\bAWS\b/g,'A W S'],[/\bEC2\b/g,'E C 2'],[/\bRDS\b/g,'R D S'],[/\bTCO\b/g,'T C O'],[/\bBYOL\b/g,'B Y O L'],[/\bIaaS\b/g,'I A A S'],[/\bPaaS\b/g,'P A A S'],[/\bSaaS\b/g,'sass'],[/\bCAF\b/g,'C A F'],[/\bDMS\b/g,'D M S'],[/\bSCT\b/g,'S C T'],[/\bCPU\b/g,'C P U'],[/\bESG\b/g,'E S G'],[/\bMulti-AZ\b/g,'multi A Z'],[/\bMySQL\b/g,'my S Q L'],[/\bCROPS\b/g,'crops'],[/\bIT\b/g,'I T'],[/\bGB\b/g,'gigabytes'],[/\bCapEx\b/g,'cap ex'],[/\bOpEx\b/g,'op ex'],[/\bVMs\b/g,'V Ms'],[/\bkakanin\b/g,'kaka neen'],[/\bTita\b/g,'Teeta']];
+const SAY=[[/12\.12/g,'twelve twelve'],[/\bAWS\b/g,'A W S'],[/\bEC2\b/g,'E C 2'],[/\bRDS\b/g,'R D S'],[/\bTCO\b/g,'T C O'],[/\bBYOL\b/g,'B Y O L'],[/\bIaaS\b/g,'I A A S'],[/\bPaaS\b/g,'P A A S'],[/\bSaaS\b/g,'sass'],[/\bCAF\b/g,'C A F'],[/\bDMS\b/g,'D M S'],[/\bSCT\b/g,'S C T'],[/\bCPU\b/g,'C P U'],[/\bESG\b/g,'E S G'],[/\bMulti-AZ\b/g,'multi A Z'],[/\bMySQL\b/g,'my S Q L'],[/\bCROPS\b/g,'crops'],[/\bIT\b/g,'I T'],[/\bGB\b/g,'gigabytes'],[/\bCapEx\b/g,'cap ex'],[/\bOpEx\b/g,'op ex'],[/\bVMs\b/g,'V Ms'],[/\bkakanin\b/g,'kaka neen'],[/\bpasalubong\b/gi,'pah-sah-loo-bong'],[/\bTita\b/g,'Teeta']];
 const spoken=t=>SAY.reduce((x,[r,w])=>x.replace(r,w),t);
 /* split into short chunks: whole sentences, and long sentences at commas, so no browser cuts them off */
 function chunks(t){
@@ -213,7 +215,8 @@ if(synth){pickVoices();synth.onvoiceschanged=pickVoices;}
 let voiceOn=!!synth,speed=+(st.speed||1),sub=st.sub||'both';
 const rate=w=>(w==='NAR'?.9:.95)*speed;
 if(!synth){$('voice').classList.remove('on');$('voice').disabled=true;$('vbtn').disabled=true;$('vnote').textContent='Your browser has no built-in voice, so scenes advance on a timer with subtitles.';}
-$('sub').value=sub;$('subs').dataset.mode=sub;$('speed').value=String(speed);
+$('sub').value=sub;$('subs').dataset.mode=sub;$('subsz').value=st.subsz||'l';$('subs').dataset.size=st.subsz||'l';
+$('subsz').onchange=e=>{st.subsz=e.target.value;$('subs').dataset.size=st.subsz;save();};$('speed').value=String(speed);
 
 /* player */
 let i=0,playing=false,token=0,timer=null;
