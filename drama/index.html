@@ -134,6 +134,7 @@ footer{max-width:1060px;margin:10px auto 30px;padding:0 14px;font-size:12px;colo
 </main>
 <footer>A warm-up for your 10-day plan, not a replacement: watch the episode, then do the day's practice questions. Narration uses your browser's built-in voice. Original content; video-lesson format inspired by Protocol Explorer (Dilum Sanjaya).</footer>
 <script src="episodes.js"></script>
+<script src="ep2.js"></script>
 <script>
 (()=>{
 const $=id=>document.getElementById(id);
@@ -159,7 +160,7 @@ function renderEps(){
 $('eps').onclick=e=>{const b=e.target.closest('[data-ep]');if(!b||b.disabled)return;const x=byN(+b.dataset.ep);if(x&&x!==ep){stop();ep=x;history.replaceState(null,'','?ep='+x.n);load(0);}};
 
 /* speech text: say acronyms letter by letter, keep the subtitles as written */
-const SAY=[[/12\.12/g,'twelve twelve'],[/\bAWS\b/g,'A W S'],[/\bEC2\b/g,'E C 2'],[/\bRDS\b/g,'R D S'],[/\bTCO\b/g,'T C O'],[/\bBYOL\b/g,'B Y O L'],[/\bIaaS\b/g,'I A A S'],[/\bPaaS\b/g,'P A A S'],[/\bSaaS\b/g,'sass'],[/\bCAF\b/g,'C A F'],[/\bDMS\b/g,'D M S'],[/\bSCT\b/g,'S C T'],[/\bCPU\b/g,'C P U'],[/\bESG\b/g,'E S G'],[/\bMulti-AZ\b/g,'multi A Z'],[/\bMySQL\b/g,'my S Q L'],[/\bCROPS\b/g,'crops'],[/\bIT\b/g,'I T'],[/\bGB\b/g,'gigabytes'],[/\bCapEx\b/g,'cap ex'],[/\bOpEx\b/g,'op ex'],[/\bVMs\b/g,'V Ms'],[/\bkakanin\b/g,'kaka neen'],[/\bpasalubong\b/gi,'pah-sah-loo-bong'],[/\bTita\b/g,'Teeta']];
+const SAY=[[/12\.12/g,'twelve twelve'],[/\bAWS\b/g,'A W S'],[/\bEC2\b/g,'E C 2'],[/\bRDS\b/g,'R D S'],[/\bTCO\b/g,'T C O'],[/\bBYOL\b/g,'B Y O L'],[/\bIaaS\b/g,'I A A S'],[/\bPaaS\b/g,'P A A S'],[/\bSaaS\b/g,'sass'],[/\bCAF\b/g,'C A F'],[/\bDMS\b/g,'D M S'],[/\bSCT\b/g,'S C T'],[/\bCPU\b/g,'C P U'],[/\bESG\b/g,'E S G'],[/\bMulti-AZ\b/g,'multi A Z'],[/\bMySQL\b/g,'my S Q L'],[/\bCROPS\b/g,'crops'],[/\bIT\b/g,'I T'],[/\bGB\b/g,'gigabytes'],[/\bCapEx\b/g,'cap ex'],[/\bOpEx\b/g,'op ex'],[/\bVMs\b/g,'V Ms'],[/\bkakanin\b/g,'kaka neen'],[/\bIAM\b/g,'I A M'],[/\bMFA\b/g,'M F A'],[/\bSCPs\b/g,'S C Ps'],[/\bKMS\b/g,'K M S'],[/\bCloudHSM\b/g,'Cloud H S M'],[/\bACM\b/g,'A C M'],[/\bHTTPS\b/g,'H T T P S'],[/\bTLS\b/g,'T L S'],[/\bWAF\b/g,'W A F'],[/\bDDoS\b/g,'D DoS'],[/\bSQL\b/g,'S Q L'],[/\bSOC\b/g,'S O C'],[/\bISO\b/g,'I S O'],[/\bPCI\b/g,'P C I'],[/\bACL\b/g,'A C L'],[/\bAPI\b/g,'A P I'],[/\bSDKs\b/g,'S D Ks'],[/\bVPC\b/g,'V P C'],[/\bEBS\b/g,'E B S'],[/\bCCTV\b/g,'C C T V'],[/\bJSON\b/g,'jason'],[/\bOS\b/g,'O S'],[/\bpasalubong\b/gi,'pah-sah-loo-bong'],[/\bTita\b/g,'Teeta']];
 const spoken=t=>SAY.reduce((x,[r,w])=>x.replace(r,w),t);
 /* split into short chunks: whole sentences, and long sentences at commas, so no browser cuts them off */
 function chunks(t){
