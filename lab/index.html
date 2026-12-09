@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rosa's Shop Build Lab · CLF-C02 hands-on</title>
+<script>let t="dark";try{t=localStorage.getItem("rmc-theme")||"dark"}catch(e){}document.documentElement.dataset.theme=t;</script>
+<style>
+:root{--bg:#0b0f17;--panel:#121826;--line:#243047;--ink:#e8edf6;--mute:#93a1b8;--acc:#ff9900;--acc2:#4cc3ff;--ok:#3fcf8e;--warn:#ffc04d;--bad:#ff6b6b;--d1:#4cc3ff;--d2:#ff7ab6;--d3:#3fcf8e;--d4:#ffc04d}
+[data-theme=light]{--bg:#f6f7fb;--panel:#fff;--line:#d9dfea;--ink:#121826;--mute:#5b6880;--acc:#d97800;--acc2:#0a7fc2;--ok:#138a57;--warn:#a86a00;--bad:#c93636;--d1:#0a7fc2;--d2:#c2307a;--d3:#138a57;--d4:#a86a00}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:var(--acc2)}
+header{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 16px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg);z-index:5}
+header h1{font-size:17px;margin:0;flex:1;min-width:200px}header h1 small{color:var(--mute);font-weight:400}
+.btn{background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:6px 11px;font:inherit;font-size:14px;cursor:pointer;text-decoration:none;display:inline-flex;gap:6px;align-items:center}
+.btn:hover{border-color:var(--acc)}
+main{max-width:1000px;margin:0 auto;padding:16px}
+h2{font-size:22px;margin:30px 0 8px}h3{font-size:17px;margin:18px 0 6px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:10px 0}
+.warn{border-color:var(--warn)}.bad{border-color:var(--bad)}
+.lead{color:var(--mute)}
+.badge{display:inline-block;font-size:12px;font-weight:700;padding:1px 8px;border-radius:99px;border:1px solid;white-space:nowrap}
+.g{color:var(--ok);border-color:var(--ok)}.y{color:var(--warn);border-color:var(--warn)}.r{color:var(--bad);border-color:var(--bad)}
+.dm{font-size:11px;font-weight:800;padding:1px 6px;border-radius:5px;color:#0b0f17}
+.dm1{background:var(--d1)}.dm2{background:var(--d2)}.dm3{background:var(--d3)}.dm4{background:var(--d4)}
+.prog{height:8px;background:var(--line);border-radius:4px;overflow:hidden;margin:6px 0 2px}.prog i{display:block;height:100%;background:var(--acc);transition:width .3s}
+.mission{border-left:4px solid var(--acc)}
+.mhead{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}.mhead h2{margin:0;flex:1}
+.step{display:grid;grid-template-columns:26px 1fr;gap:8px;padding:10px 0;border-top:1px dashed var(--line)}
+.step input{width:18px;height:18px;margin-top:4px;accent-color:var(--acc)}
+.step.done .st{text-decoration:line-through;opacity:.6}
+.st{font-weight:700}.meta{display:flex;gap:6px;flex-wrap:wrap;margin:3px 0}
+.how{margin:4px 0;font-size:15px}.how ol{margin:4px 0;padding-left:20px}
+.trig{font-size:14px;color:var(--acc)}.trig b{color:var(--ink)}
+pre{background:#05080d;color:#d8e2f2;border:1px solid var(--line);border-radius:8px;padding:10px;overflow:auto;font-size:13px;position:relative}
+[data-theme=light] pre{background:#0f1726}
+.copy{position:absolute;top:6px;right:6px;font-size:12px;padding:2px 8px}
+table{border-collapse:collapse;width:100%;font-size:14px}td,th{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}th{background:rgba(127,140,160,.12)}
+.svgwrap{overflow-x:auto}
+svg text{font-family:system-ui,sans-serif}
+.look{columns:2;column-gap:20px}@media(max-width:700px){.look{columns:1}}
+.look label{display:flex;gap:8px;break-inside:avoid;padding:4px 0;font-size:14px}
+.look input{flex:none;margin-top:3px}
+footer{max-width:1000px;margin:20px auto 40px;padding:0 16px;font-size:12px;color:var(--mute)}
+</style>
+</head>
+<body>
+<header>
+  <h1>🏗️ Rosa's Shop Build Lab <small>· hands-on CLF-C02 · DRAFT v0.1</small></h1>
+  <a class="btn" href="../drama/">🎬 Exam Drama</a>
+  <a class="btn" href="../reviewer/">📘 Reviewer</a>
+  <button class="btn" id="theme" type="button">☀️ Light</button>
+</header>
+<main>
+<p class="lead">Build Aling Rosa's online pasalubong shop in your own AWS account, one mission per night. Every step names the exam trigger it teaches. Total progress: <b id="tot">0</b> steps done.</p>
+<div class="prog"><i id="totbar" style="width:0"></i></div>
+
+<div class="card bad">
+<h3 style="margin-top:0">🛑 Read this first: your money</h3>
+<p><b>Not every AWS service is free, so you will not build all of them.</b> This lab has three kinds of steps:</p>
+<p><span class="badge g">🟢 FREE</span> always-free or covered by free usage at this tiny size. &nbsp;<span class="badge y">🟡 PENNIES</span> a few cents per hour: create, learn, <b>delete the same night</b>. &nbsp;<span class="badge r">🔴 LOOK ONLY</span> expensive, needs hardware, or changes your account: open the console page, read it, say the trigger out loud, and <b>do not create anything</b>.</p>
+<ol>
+<li><b>Check which plan you are on.</b> Sign in, open the Console Home page, and look at the <b>Cost and Usage</b> widget. A <b>Free plan</b> account cannot be charged; some services will be greyed out, so skip those steps. A <b>Paid plan</b> account uses its credits first, and anything beyond the credits is billed to your card.</li>
+<li><b>Never</b> click "Upgrade plan", never create or join <b>AWS Organizations</b> or <b>Control Tower</b> (on a Free plan account, joining Organizations upgrades it to the Paid plan), never buy Reserved Instances, Savings Plans, a support plan, or anything in Marketplace.</li>
+<li>Use <b>one Region only</b>: Asia Pacific (Singapore) <code>ap-southeast-1</code>. Add the tag <code>Project = RosaShop</code> to everything you create, so you can find it all later in <b>Tag Editor</b>.</li>
+<li><b>Mission 1 step 2 (budgets) comes before anything else.</b> And run the 🧹 teardown checklist at the end of every night.</li>
+</ol>
+</div>
+
+<h2>The architecture: Rosa's Pasalubong on AWS</h2>
+<p class="lead">Colors show the exam domain each service belongs to. Dashed boxes are 🔴 look-only.</p>
+<div class="card svgwrap">
+<svg viewBox="0 0 960 620" width="100%" style="min-width:760px" role="img" aria-label="Architecture of Rosa's shop on AWS">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0L10,5L0,10z" fill="currentColor"/></marker></defs>
+<g id="arch"></g>
+</svg>
+<p style="font-size:13px;margin:6px 0 0"><span class="dm dm1">D1</span> Cloud concepts &nbsp; <span class="dm dm2">D2</span> Security &nbsp; <span class="dm dm3">D3</span> Technology &nbsp; <span class="dm dm4">D4</span> Billing</p>
+</div>
+
+<h2>Your 5-day plan (Wed–Sun)</h2>
+<table>
+<tr><th>Day</th><th>Daytime: exam review (3–4 hrs)</th><th>Night: build lab (90 min max)</th></tr>
+<tr><td><b>Wed 9</b></td><td>Exam Drama Ep 2 (Security) + 34-question check. Reviewer: redo every Domain 2 mistake.</td><td>Mission 1 · The safe account</td></tr>
+<tr><td><b>Thu 10</b></td><td>Full practice exam #1 (65 questions, 90 min, timed). Review every wrong answer. Ep 3 + check.</td><td>Mission 2 · The storefront</td></tr>
+<tr><td><b>Fri 11</b></td><td>Ep 4 + Ep 5 + checks. Full practice exam #2. Review mistakes.</td><td>Mission 3 · The smart shop</td></tr>
+<tr><td><b>Sat 12</b></td><td>Ep 1 + Ep 6 + checks. Full practice exam #3. Aim for 80%+.</td><td>Mission 4 · Servers and roads</td></tr>
+<tr><td><b>Sun 13</b></td><td>Light day: Ep 7 Trap Night, the trigger-word recaps, your weakest domain's check. Pack your passport.</td><td>Mission 5 · Look-only tour + final teardown. <b>Sleep early.</b></td></tr>
+<tr><td><b>Mon 14</b></td><td colspan="2">Travel day. Ep 7 on your phone on the bus. No new topics. Sleep by 9 PM.</td></tr>
+</table>
+<p class="lead">Practice exams come first. The lab makes services stick, but scores come from reading questions well, so never let the lab eat a practice exam.</p>
+
+<div id="missions"></div>
+
+<h2>🧹 Teardown checklist (every night, 10 minutes)</h2>
+<div class="card warn" id="teardown"></div>
+
+<footer>Draft for review. Original content for Raul's CLF-C02 prep (exam guide v1.3). Prices and free-tier rules change: if a console page shows a price you did not expect, stop and ask before continuing.</footer>
+</main>
+<script>
+const DOM={1:'dm1',2:'dm2',3:'dm3',4:'dm4'};
+const C={g:['g','🟢 FREE'],y:['y','🟡 PENNIES · delete tonight'],r:['r','🔴 LOOK ONLY']};
+const M=[
+{id:'m1',night:'Wed night',t:'Mission 1 · The safe account',goal:'Lock the account, set money alarms, and give Rosa\'s staff the right keys. Domains 2 and 4.',s:[
+ {t:'See your plan, credits and Free Tier usage',c:'g',d:[4],how:['Console Home → Cost and Usage widget: Free plan or Paid plan, credits, days left.','Billing and Cost Management → Free Tier: see what you have used.'],trig:'"free tier", "credits" → Billing and Cost Management console'},
+ {t:'Create budgets BEFORE anything else',c:'g',d:[4],how:['Billing → Budgets → Create budget → Use a template → <b>Zero spend budget</b> → your email.','Create a second one: Monthly cost budget, $5, alert at 80% <b>forecasted</b>.'],trig:'"alert when forecast exceeds" → <b>AWS Budgets</b>'},
+ {t:'Protect the root user with MFA',c:'g',d:[2],how:['Top-right account menu → Security credentials → Assign MFA device → Authenticator app.','Confirm there are no root access keys. Sign out of root after step 4 and do not use it again.'],trig:'"root user best practice" → <b>enable MFA, no daily use, no access keys</b>'},
+ {t:'Create your admin IAM user (Migs)',c:'g',d:[2],how:['IAM → User groups → Create group <code>Admins</code> → attach <code>AdministratorAccess</code>.','IAM → Users → Create user <code>migs-admin</code>, console access, add to Admins, then add MFA.','Sign in with the account\'s IAM sign-in URL as migs-admin from now on.'],trig:'"do not use root for daily tasks" → <b>IAM user + MFA</b>'},
+ {t:'Least privilege groups for Rosa\'s staff',c:'g',d:[2],how:['Group <code>Packers</code> → attach <code>AmazonS3ReadOnlyAccess</code>.','Group <code>Accountant</code> → attach <code>Billing</code> (job function policy).','Open a policy and read its JSON: Effect, Action, Resource.'],trig:'"only the permissions needed" → <b>least privilege</b>; "JSON document" → <b>IAM policy</b>'},
+ {t:'Set a password policy',c:'g',d:[2],how:['IAM → Account settings → Password policy → Edit: minimum 14 characters, require symbols and numbers.'],trig:'"minimum length, complexity" → <b>IAM password policy</b>'},
+ {t:'Create an IAM role for Rosa\'s web server',c:'g',d:[2],how:['IAM → Roles → Create role → Trusted entity: <b>AWS service → EC2</b>.','Attach <code>AmazonS3ReadOnlyAccess</code> and <code>AmazonSSMManagedInstanceCore</code>. Name it <code>RosaWebRole</code>. (Used in Mission 4.)'],trig:'"EC2 needs to read S3 securely" → <b>IAM role</b>, not access keys'},
+ {t:'Find your own actions in CloudTrail',c:'g',d:[2],how:['CloudTrail → Event history (free, last 90 days). Filter Event name = <code>CreateUser</code>. See who, when, from which IP.'],trig:'"who did what, when" → <b>CloudTrail</b>'},
+ {t:'IAM credential report and access advisor',c:'g',d:[2],how:['IAM → Credential report → Download. See MFA status for every user.','IAM → Users → migs-admin → Last accessed tab (access advisor).'],trig:'"audit users\' credentials", "unused permissions" → <b>credential report / access advisor</b>'},
+ {t:'Download a compliance report from AWS Artifact',c:'g',d:[2],how:['AWS Artifact → Reports → search <b>SOC 3</b> → read the summary (accept terms if asked).'],trig:'"download AWS compliance reports" → <b>Artifact</b>'},
+ {t:'Trusted Advisor, Health Dashboard, Service Quotas',c:'g',d:[2,4],how:['Trusted Advisor: open the Security checks (root MFA, public S3, open ports).','AWS Health Dashboard: Your account health.','Service Quotas → Amazon EC2: look at Running On-Demand instances.'],trig:'"best-practice checks" → <b>Trusted Advisor</b>; "AWS events affecting me" → <b>Health Dashboard</b>; "raise limits" → <b>Service Quotas</b>'},
+ {t:'Cost tools tour',c:'g',d:[4],how:['Billing → Cost Explorer: open it and change the date range and grouping.','Billing → Cost allocation tags: activate <code>Project</code> (after you tag something).','Open <a href="https://calculator.aws/" target="_blank" rel="noopener">AWS Pricing Calculator</a> (no sign-in): estimate 2 × t3.micro + 1 RDS db.t4g.micro in Singapore.'],trig:'"look back" → Cost Explorer · "estimate before" → Pricing Calculator · "cost by project" → tags'}
+]},
+{id:'m2',night:'Thu night',t:'Mission 2 · The storefront',goal:'Photos in S3, a fast site through CloudFront, a serverless cart with Lambda, API Gateway and DynamoDB. Domain 3.',s:[
+ {t:'S3 bucket for product photos, with versioning',c:'g',d:[3],how:['S3 → Create bucket <code>rosa-photos-&lt;your-initials&gt;-2026</code> in Singapore. Keep <b>Block all public access ON</b>. Tag Project=RosaShop.','Properties → Bucket Versioning → Enable. Upload a photo, delete it, then turn on "Show versions" and restore it.'],trig:'"undo accidental deletes" → <b>S3 Versioning</b>'},
+ {t:'Encryption at rest',c:'g',d:[2,3],how:['Bucket → Properties → Default encryption: see SSE-S3. Edit → choose SSE-KMS with the <b>AWS managed key (aws/s3)</b>. Do not create a customer managed key ($1/month).'],trig:'"encrypt data at rest" → <b>SSE / AWS KMS</b>'},
+ {t:'Lifecycle rule to Glacier Deep Archive',c:'g',d:[3],how:['Bucket → Management → Create lifecycle rule <code>old-receipts</code>, prefix <code>receipts/</code> → transition to <b>Glacier Deep Archive</b> after 180 days. (Nothing moves tonight: it only teaches the setting.)','Upload one file and open its Storage class list to see all classes.'],trig:'"cheapest long-term archive" → <b>Glacier Deep Archive</b>; "move automatically as data ages" → <b>lifecycle policy</b>'},
+ {t:'Rosa\'s homepage through CloudFront',c:'g',d:[3],how:['Make a file <code>index.html</code> with <code>&lt;h1&gt;Rosa\'s Pasalubong&lt;/h1&gt;</code> and upload it to the bucket.','CloudFront → Create distribution → origin = your bucket → Origin access: <b>Origin access control (recommended)</b>, let it update the bucket policy. Default root object: index.html. If asked for a pricing plan, choose the free / pay-as-you-go option.','Wait ~5 minutes, open the <code>*.cloudfront.net</code> URL.'],trig:'"cache content near global users" → <b>CloudFront + edge locations</b>'},
+ {t:'DynamoDB table for the shopping cart',c:'g',d:[3],how:['DynamoDB → Create table <code>RosaCart</code>, partition key <code>cartId</code> (String), sort key <code>itemId</code> (String), capacity mode <b>On-demand</b>.','Explore items → Create item → add a "kakanin" item by hand.'],trig:'"key-value, single-digit ms, serverless" → <b>DynamoDB</b>'},
+ {t:'Lambda: react to every photo upload',c:'g',d:[3],how:['Lambda → Create function <code>photo-uploaded</code>, Python 3.12, paste the code below, Deploy.','Add trigger → S3 → your bucket → All object create events, prefix <code>uploads/</code>.','Upload a photo into <code>uploads/</code>, then Monitor → View CloudWatch logs.'],code:`def lambda_handler(event, context):
+    for r in event["Records"]:
+        key = r["s3"]["object"]["key"]
+        print(f"New photo: {key} -> a thumbnail would be made here")
+    return {"ok": True}`,trig:'"run code when a file is uploaded, no servers" → <b>Lambda</b>; logs → <b>CloudWatch Logs</b>'},
+ {t:'Lambda + API Gateway: add to cart',c:'y',d:[3],how:['Lambda → Create function <code>add-to-cart</code>, Python 3.12, paste the code.','Configuration → Permissions → role → Add permissions → Create inline policy (JSON below). Least privilege: only PutItem on RosaCart.','API Gateway → Create <b>HTTP API</b> → integration: Lambda add-to-cart → route <code>POST /cart</code>.','Test from your terminal or the Lambda Test tab with a body like <code>{"product":"ube halaya","qty":2}</code>, then see the item in DynamoDB.'],code:`import json, uuid, boto3
+table = boto3.resource("dynamodb").Table("RosaCart")
+
+def lambda_handler(event, context):
+    body = json.loads(event.get("body") or "{}")
+    item = {"cartId": body.get("cartId", "demo"), "itemId": str(uuid.uuid4()),
+            "product": body.get("product", "kakanin"), "qty": int(body.get("qty", 1))}
+    table.put_item(Item=item)
+    return {"statusCode": 200, "body": json.dumps(item)}
+
+# Inline policy for the function's role:
+# {"Version":"2012-10-17","Statement":[{"Effect":"Allow",
+#   "Action":"dynamodb:PutItem",
+#   "Resource":"arn:aws:dynamodb:ap-southeast-1:*:table/RosaCart"}]}
+
+# Test (replace the URL):
+# curl -X POST https://YOUR-API-ID.execute-api.ap-southeast-1.amazonaws.com/cart \\
+#   -d '{"product":"ube halaya","qty":2}'`,trig:'"serverless API" → <b>API Gateway + Lambda</b>; "only PutItem" → <b>least privilege</b>'},
+ {t:'Cognito: customer sign-in (look and click)',c:'g',d:[2],how:['Amazon Cognito → Create user pool → walk through the screens (sign-in options, MFA, social providers like Google). Create it with defaults, then look at the hosted sign-in page.'],trig:'"customers sign in, including Google" → <b>Cognito</b> (staff → IAM / Identity Center)'}
+]},
+{id:'m3',night:'Fri night',t:'Mission 3 · The smart shop',goal:'Connect the parts with messages and events, try the ready-made AI, and query sales with SQL. Domain 3.',s:[
+ {t:'SNS topic: the store bell',c:'g',d:[3],how:['SNS → Create topic (Standard) <code>rosa-alerts</code> → Create subscription → Email → confirm from your inbox → Publish message.'],trig:'"one message to many, email/SMS" → <b>SNS</b>'},
+ {t:'SQS queue: the order spike',c:'g',d:[3],how:['SQS → Create queue (Standard) <code>rosa-orders</code>. Send and receive messages → send 3 orders, then poll and delete them.','In SNS, subscribe the queue to <code>rosa-alerts</code> and publish again: the message lands in your email AND the queue (fan-out).'],trig:'"decouple", "buffer", "queue" → <b>SQS</b>'},
+ {t:'EventBridge: Monday-morning schedule',c:'g',d:[3],how:['EventBridge → Schedules → Create schedule <code>monday-report</code>, cron <code>0 8 ? * MON *</code>, Asia/Manila → target SNS rosa-alerts.'],trig:'"run on a schedule", "event-driven" → <b>EventBridge</b>'},
+ {t:'Step Functions: the order recipe',c:'g',d:[3],how:['Step Functions → Create state machine → Blank → Code view → paste the definition → Create → Start execution → watch each step turn green.'],code:`{
+  "Comment": "Rosa's order workflow",
+  "StartAt": "Approve",
+  "States": {
+    "Approve": {"Type": "Pass", "Next": "Charge"},
+    "Charge":  {"Type": "Pass", "Next": "Pack"},
+    "Pack":    {"Type": "Pass", "Next": "Ship"},
+    "Ship":    {"Type": "Pass", "End": true}
+  }
+}`,trig:'"coordinate steps in a workflow" → <b>Step Functions</b>'},
+ {t:'CloudWatch alarm → SNS',c:'g',d:[3],how:['CloudWatch → Alarms → Create alarm → Lambda → add-to-cart → Errors ≥ 1 for 5 minutes → notify rosa-alerts.'],trig:'"metrics and alarms" → <b>CloudWatch</b>'},
+ {t:'Ready-made AI, no code',c:'g',d:[3],how:['<b>Rekognition</b> → Label detection demo: upload a food photo.','<b>Textract</b> → Analyze Document demo: upload a photo of any receipt.','<b>Comprehend</b> → Real-time analysis: paste "The ube halaya arrived late and melted." and read the sentiment.','<b>Polly</b>: type a sentence and listen. <b>Translate</b>: English → Filipino. <b>Transcribe</b>: optional, record 10 seconds.'],trig:'images → Rekognition · documents → Textract · sentiment → Comprehend · text→speech → Polly · speech→text → Transcribe'},
+ {t:'Ask Amazon Q',c:'g',d:[3],how:['Click the Amazon Q icon in the console and ask: "Which S3 storage class should I use for 7-year tax records?" Compare its answer with Episode 3.'],trig:'"generative AI assistant" → <b>Amazon Q</b>'},
+ {t:'Athena: SQL on the sales file',c:'g',d:[3],how:['Download <a href="sales.csv" download>sales.csv</a> and upload it to your bucket under <code>sales/</code>.','Athena → Settings → set a query result location <code>s3://YOUR-BUCKET/athena-results/</code>.','Run the two queries below (change the bucket name).'],code:`CREATE EXTERNAL TABLE sales (
+  order_date string, product string, branch string, qty int, total double)
+ROW FORMAT DELIMITED FIELDS TERMINATED BY ','
+LOCATION 's3://YOUR-BUCKET/sales/'
+TBLPROPERTIES ('skip.header.line.count'='1');
+
+SELECT product, SUM(total) AS revenue
+FROM sales GROUP BY product ORDER BY revenue DESC;`,trig:'"SQL directly on S3, serverless" → <b>Athena</b>'}
+]},
+{id:'m4',night:'Sat night',t:'Mission 4 · Servers and roads',goal:'A VPC across two AZs, a web server with Auto Scaling behind a load balancer, a managed database, and infrastructure as code. Domains 2 and 3.',s:[
+ {t:'VPC with public and private subnets',c:'g',d:[3],how:['VPC → Create VPC → <b>VPC and more</b>, name <code>rosa</code>, 2 AZs, 2 public + 2 private subnets, <b>NAT gateways: None</b>, VPC endpoints: <b>S3 Gateway</b>.','Look at the preview map: route tables, internet gateway, S3 endpoint.'],trig:'"isolated network" → VPC · "hidden database" → private subnet · "reach S3 privately" → VPC endpoint'},
+ {t:'Security group and network ACL',c:'g',d:[2],how:['Security groups → Create <code>web-sg</code> in the rosa VPC: inbound HTTP 80 from anywhere. No SSH needed.','Network ACLs → open the default one: see numbered allow AND deny rules.'],trig:'instance, stateful, allow only → <b>security group</b> · subnet, stateless, deny → <b>network ACL</b>'},
+ {t:'Launch template + EC2 web server',c:'y',d:[3],how:['EC2 → Launch templates → Create <code>rosa-web</code>: Amazon Linux 2023, a <b>Free tier eligible</b> type (t3.micro or t2.micro), web-sg, IAM instance profile RosaWebRole, user data below.','Launch one instance from it in a public subnet with auto-assign public IP. Open its public IPv4 address in your browser.'],code:`#!/bin/bash
+dnf install -y httpd
+echo "<h1>Rosa's Pasalubong</h1><p>Served by $(hostname -f)</p>" > /var/www/html/index.html
+systemctl enable --now httpd`,trig:'"virtual server" → EC2 · "general purpose" family → t3'},
+ {t:'Connect with Session Manager (no SSH keys)',c:'g',d:[3],how:['EC2 → instance → Connect → <b>Session Manager</b> → Connect. Run <code>curl localhost</code>.'],trig:'"manage servers without SSH", "patch a fleet" → <b>Systems Manager</b>'},
+ {t:'EBS snapshot',c:'y',d:[3],how:['EC2 → Volumes → the instance\'s volume → Create snapshot. Note: snapshots are stored in S3. Delete the snapshot tonight.'],trig:'"point-in-time backup of a volume" → <b>EBS snapshot</b>'},
+ {t:'Load balancer + Auto Scaling group',c:'y',d:[3],how:['EC2 → Target groups → Create <code>rosa-tg</code> (instances, HTTP 80).','Load balancers → Create <b>Application Load Balancer</b>, internet-facing, both public subnets, web-sg, forward to rosa-tg.','Auto Scaling groups → Create <code>rosa-asg</code> from the launch template, both public subnets, attach to rosa-tg, desired 1, min 1, max 2.','Open the ALB DNS name. Terminate the instance by hand and watch Auto Scaling replace it.'],trig:'"spread traffic across AZs, health checks" → <b>ELB / ALB</b> · "replace failed instances, scale with demand" → <b>Auto Scaling</b>'},
+ {t:'RDS MySQL (look at Multi-AZ, then delete)',c:'y',d:[3],how:['RDS → Create database → MySQL → <b>Free tier</b> template (db.t4g.micro, Single-AZ). Read the Multi-AZ and read replica options, but do not enable them.','When it is Available, look at Maintenance & backups. Then Delete → no final snapshot → acknowledge.'],trig:'"managed relational database" → RDS · "automatic failover" → Multi-AZ · "more reads" → read replicas'},
+ {t:'Infrastructure as code with CloudFormation',c:'g',d:[3],how:['CloudFormation → Create stack → Upload a template file → save the YAML below as <code>rosa.yaml</code> → Create. Watch the Events tab.','Then Delete the stack and watch everything disappear.'],code:`AWSTemplateFormatVersion: "2010-09-09"
+Description: Rosa's Pasalubong - mini stack
+Resources:
+  AlertsTopic:
+    Type: AWS::SNS::Topic
+    Properties:
+      TopicName: rosa-cfn-alerts
+  OrdersQueue:
+    Type: AWS::SQS::Queue
+    Properties:
+      QueueName: rosa-cfn-orders
+  ReceiptsBucket:
+    Type: AWS::S3::Bucket
+    Properties:
+      VersioningConfiguration:
+        Status: Enabled
+      Tags:
+        - Key: Project
+          Value: RosaShop`,trig:'"repeatable infrastructure from templates" → <b>CloudFormation</b>'},
+ {t:'Security guards: turn on, look, turn off',c:'y',d:[2],how:['<b>GuardDuty</b>, <b>Security Hub</b> and <b>Inspector</b> each start with a free trial. Enable one at a time, look at the findings page, then <b>disable</b> it tonight. If your plan greys them out, skip.','<b>AWS Config</b>: Get started → record only EC2 and S3 resource types → see the resource inventory → <b>stop recording</b> tonight.'],trig:'detect → GuardDuty · scan → Inspector · collect → Security Hub · what changed → Config'},
+ {t:'Compute Optimizer and Cost Explorer check',c:'g',d:[4],how:['Compute Optimizer: opt in and read the page (recommendations need a few days of data).','Cost Explorer: group by Service and see what this lab has cost so far.'],trig:'"right-size instances" → <b>Compute Optimizer</b>'}
+]},
+{id:'m5',night:'Sun night',t:'Mission 5 · Look-only tour + final teardown',goal:'Open the console page of every service you will not build. Read the headline, say the trigger out loud, tick it. Then tear everything down.',look:true,s:[]}
+];
+const LOOK=[
+ ['AWS Organizations + SCPs','one bill, guardrails across accounts (creating it upgrades a Free plan)',2],['AWS Control Tower','multi-account landing zone with guardrails',3],['IAM Identity Center','one sign-on for staff across accounts',2],['AWS Directory Service','managed Microsoft Active Directory',2],['AWS RAM','share resources with other accounts',2],['AWS WAF','block SQL injection, bad IPs',2],['AWS Shield (Standard is already on)','DDoS protection; Advanced is paid',2],['AWS Firewall Manager','central firewall rules across accounts',2],['AWS Network Firewall','managed firewall for a VPC',2],['Amazon Macie','personal data in S3',2],['Amazon Detective','investigate root cause',2],['AWS Audit Manager','collect evidence for your audits',2],['AWS Secrets Manager','rotate database passwords',2],['AWS CloudHSM','dedicated key hardware',2],['AWS Certificate Manager','free TLS certificates (in transit)',2],
+ ['AWS Direct Connect','dedicated private line',3],['AWS Site-to-Site VPN / Client VPN','encrypted tunnel over the internet',3],['AWS Transit Gateway','hub for many VPCs',3],['NAT gateway','private subnets go out only',3],['AWS Global Accelerator','static IPs, AWS global network',3],['Amazon Route 53','DNS, domains, routing policies',3],['AWS Outposts','AWS racks in your data center',3],['Local Zones / Wavelength','low latency near cities / inside 5G',3],['AWS Snowball','terabytes offline, slow internet',1],['AWS DMS + SCT','database migration, minimal downtime',1],['Application Migration Service','rehost servers',1],['Migration Evaluator / Migration Hub','business case / track migration',1],['AWS Storage Gateway','on-premises apps to cloud storage',3],['Amazon EFS','shared Linux file system',3],['Amazon FSx','Windows / Lustre / NetApp / OpenZFS file systems',3],['AWS Backup','central backups across services',3],['AWS Elastic Disaster Recovery','replicate servers for fast recovery',3],
+ ['Amazon Aurora','MySQL/PostgreSQL compatible, 6 copies in 3 AZs',3],['Amazon ElastiCache','in-memory cache',3],['Amazon DocumentDB','MongoDB compatible',3],['Amazon Neptune','graph database',3],['Amazon Redshift','data warehouse',3],['Amazon EMR','Spark and Hadoop',3],['Amazon Kinesis','real-time streams',3],['AWS Glue','ETL and data catalog',3],['Amazon OpenSearch Service','search and log analytics',3],['Amazon Quick','BI dashboards',3],['Amazon SageMaker AI','build, train, deploy your own models',3],['Amazon Lex','chatbots',3],
+ ['Amazon ECS / EKS / Fargate / ECR','containers, Kubernetes, serverless containers, registry',3],['AWS Elastic Beanstalk','upload code, AWS builds it (PaaS)',3],['Amazon Lightsail','simple servers, fixed monthly price',3],['AWS Batch','batch jobs at scale',3],['CodePipeline / CodeBuild / CodeDeploy','CI/CD',3],['AWS X-Ray','trace slow requests',3],['AWS CloudShell','browser terminal with the CLI',3],['AWS Amplify','web and mobile front ends',3],['Amazon WorkSpaces / AppStream 2.0','virtual desktops / stream one app',3],['Amazon Connect','contact center',3],['Amazon SES','send emails',3],['AWS IoT Core','connect devices',3],['AWS Service Catalog / License Manager','approved products / track licenses',3],['AWS Well-Architected Tool','review a workload against the 6 pillars',1],
+ ['Savings Plans + Reserved Instances pages','commitment discounts (NEVER purchase)',4],['Spot requests page','interruptible, up to 90% off',4],['Dedicated Hosts page','per-socket licenses',4],['AWS Support plans page','Basic, Business Support+, Enterprise, Unified Operations',4],['AWS Marketplace','third-party software',4],['Cost and Usage Report (Data Exports)','most detailed billing data',4],['Cost Anomaly Detection','ML spots unusual spending',4],['AWS re:Post','community Q&A',4]
+];
+const TEAR=['Auto Scaling group: delete (this terminates its instances)','Load balancer and target group: delete','EC2: terminate any instance left; release any Elastic IP','EC2 → Snapshots and Volumes: delete the ones you made','RDS: delete the database (no final snapshot)','GuardDuty / Security Hub / Inspector: disable · Config: stop recording','API Gateway HTTP API: delete (Sunday) · CloudFront: disable, then delete (Sunday)','VPC rosa: delete on Sunday (deletes subnets, route tables, gateways)','S3: tiny and fine during the week; on Sunday empty and delete the buckets','Tag Editor → all Regions → tag Project=RosaShop: anything still listed?','Billing home: check today\'s cost and that the budgets sent no alerts'];
+let st={};try{st=JSON.parse(localStorage.getItem('rmc-lab-v1'))||{}}catch(e){}
+const save=()=>{try{localStorage.setItem('rmc-lab-v1',JSON.stringify(st))}catch(e){}};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function render(){
+  document.getElementById('missions').innerHTML=M.map(m=>{
+    const steps=m.look?LOOK.map((x,k)=>({id:m.id+'-'+k})):m.s.map((x,k)=>({id:m.id+'-'+k}));
+    const done=steps.filter(s=>st[s.id]).length;
+    let body;
+    if(m.look){
+      body=`<p>Rule: open the page, read the first screen, say "<i>trigger → service</i>" out loud, tick. Create nothing.</p><div class="look">${LOOK.map((x,k)=>`<label><input type="checkbox" data-id="${m.id}-${k}" ${st[m.id+'-'+k]?'checked':''}><span><span class="dm ${DOM[x[2]]}">D${x[2]}</span> <b>${esc(x[0])}</b>: ${esc(x[1])}</span></label>`).join('')}</div>`;
+    }else{
+      body=m.s.map((s,k)=>{const id=m.id+'-'+k;return `<div class="step${st[id]?' done':''}"><input type="checkbox" data-id="${id}" ${st[id]?'checked':''} aria-label="Done"><div><div class="st">${k+1}. ${s.t}</div><div class="meta"><span class="badge ${C[s.c][0]}">${C[s.c][1]}</span>${s.d.map(d=>`<span class="dm ${DOM[d]}">D${d}</span>`).join('')}</div><div class="how"><ol>${s.how.map(h=>`<li>${h}</li>`).join('')}</ol></div>${s.code?`<pre><button class="btn copy" type="button">Copy</button><code>${esc(s.code)}</code></pre>`:''}<div class="trig">🎯 Exam trigger: ${s.trig}</div></div></div>`}).join('');
+    }
+    return `<section class="card mission" id="${m.id}"><div class="mhead"><h2>${m.t}</h2><span class="badge g">${m.night}</span><b>${done}/${steps.length}</b></div><p class="lead">${m.goal}</p><div class="prog"><i style="width:${steps.length?done/steps.length*100:0}%"></i></div>${body}</section>`;
+  }).join('');
+  document.getElementById('teardown').innerHTML=TEAR.map((x,k)=>`<label style="display:flex;gap:8px;padding:3px 0"><input type="checkbox" data-id="td-${k}" ${st['td-'+k]?'checked':''}><span>${esc(x)}</span></label>`).join('')+'<p><button class="btn" type="button" id="tdreset">↺ Untick teardown for tonight</button></p>';
+  const all=M.reduce((n,m)=>n+(m.look?LOOK.length:m.s.length),0),dn=Object.keys(st).filter(k=>st[k]&&k[0]==='m').length;
+  document.getElementById('tot').textContent=`${dn} / ${all}`;document.getElementById('totbar').style.width=(dn/all*100)+'%';
+}
+document.addEventListener('change',e=>{const id=e.target.dataset&&e.target.dataset.id;if(!id)return;st[id]=e.target.checked;save();render();});
+document.addEventListener('click',e=>{
+  if(e.target.classList.contains('copy')){const c=e.target.nextElementSibling.textContent;navigator.clipboard&&navigator.clipboard.writeText(c).then(()=>{e.target.textContent='Copied';setTimeout(()=>e.target.textContent='Copy',1200)});}
+  if(e.target.id==='tdreset'){TEAR.forEach((_,k)=>delete st['td-'+k]);save();render();}
+});
+render();
+
+/* architecture diagram */
+(function(){
+  const col={1:'var(--d1)',2:'var(--d2)',3:'var(--d3)',4:'var(--d4)'};
+  const box=(x,y,w,h,label,d,look)=>`<g><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="8" fill="var(--panel)" stroke="${col[d]}" stroke-width="2" ${look?'stroke-dasharray="5 4"':''}/><text x="${x+w/2}" y="${y+h/2+4}" text-anchor="middle" font-size="12" fill="var(--ink)">${label}</text></g>`;
+  const zone=(x,y,w,h,label)=>`<g><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="12" fill="none" stroke="var(--line)" stroke-width="1.5"/><text x="${x+10}" y="${y+18}" font-size="12" font-weight="700" fill="var(--mute)">${label}</text></g>`;
+  const arrow=(x1,y1,x2,y2)=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="var(--mute)" stroke-width="1.5" marker-end="url(#ar)" style="color:var(--mute)"/>`;
+  let s='';
+  s+=box(20,20,130,40,'👩 Customers',1)+box(20,80,130,40,'Route 53 (DNS)',3,1);
+  s+=zone(170,10,250,120,'EDGE')+box(185,35,105,36,'CloudFront',3)+box(300,35,105,36,'Shield Std',2)+box(185,80,105,36,'WAF',2,1)+box(300,80,105,36,'Cognito',2);
+  s+=zone(440,10,500,120,'SERVERLESS STOREFRONT')+box(455,35,110,36,'API Gateway',3)+box(575,35,100,36,'Lambda',3)+box(685,35,110,36,'DynamoDB',3)+box(805,35,120,36,'S3 photos',3)+box(805,80,120,36,'S3 Glacier DA',3)+box(575,80,100,36,'CloudWatch',3)+box(685,80,110,36,'KMS (aws/s3)',2);
+  s+=zone(20,150,560,200,'VPC · ap-southeast-1 · 2 AZs')+box(35,180,120,36,'Internet GW',3)+box(170,180,120,36,'ALB',3)+box(305,180,130,36,'Auto Scaling',3)+box(450,180,115,36,'EC2 + EBS',3)+box(170,230,120,36,'Security group',2)+box(305,230,130,36,'Network ACL',2)+box(450,230,115,36,'IAM role',2)+box(35,280,120,36,'S3 endpoint',3)+box(170,280,120,36,'RDS MySQL',3)+box(305,280,130,36,'Multi-AZ / replica',3,1)+box(450,280,115,36,'NAT gateway',3,1);
+  s+=zone(600,150,340,200,'SMART SHOP')+box(615,180,100,36,'EventBridge',3)+box(725,180,100,36,'Step Functions',3)+box(835,180,95,36,'SQS',3)+box(615,230,100,36,'SNS',3)+box(725,230,100,36,'Athena',3)+box(835,230,95,36,'Amazon Q',3)+box(615,280,315,36,'Rekognition · Textract · Comprehend · Polly · Translate',3);
+  s+=zone(20,370,450,120,'SECURITY & GOVERNANCE')+box(35,400,100,36,'IAM + MFA',2)+box(145,400,100,36,'CloudTrail',2)+box(255,400,100,36,'Config',2)+box(365,400,95,36,'GuardDuty',2)+box(35,445,100,36,'Inspector',2)+box(145,445,100,36,'Security Hub',2)+box(255,445,100,36,'Artifact',2)+box(365,445,95,36,'Trusted Adv.',2);
+  s+=zone(490,370,450,120,'OPERATIONS')+box(505,400,135,36,'CloudFormation',3)+box(650,400,135,36,'Systems Manager',3)+box(795,400,130,36,'Health Dashboard',3)+box(505,445,135,36,'Compute Optimizer',4)+box(650,445,135,36,'Service Quotas',4)+box(795,445,130,36,'Well-Arch. Tool',1,1);
+  s+=zone(20,510,920,100,'BILLING & COST (Domain 4) + CLOUD CONCEPTS (Domain 1)')+box(35,540,120,36,'Budgets',4)+box(165,540,120,36,'Cost Explorer',4)+box(295,540,120,36,'Pricing Calc.',4)+box(425,540,120,36,'Cost tags',4)+box(555,540,120,36,'Free Tier page',4)+box(685,540,110,36,'Pay as you go',1)+box(805,540,120,36,'Multi-AZ = HA',1);
+  s+=arrow(150,40,183,52)+arrow(405,52,453,52)+arrow(565,52,573,52)+arrow(675,52,683,52)+arrow(155,198,168,198)+arrow(290,198,303,198)+arrow(435,198,448,198);
+  document.getElementById('arch').innerHTML=s;
+})();
+const tb=document.getElementById('theme');const setT=()=>tb.textContent=document.documentElement.dataset.theme==='dark'?'☀️ Light':'🌙 Dark';setT();
+tb.onclick=()=>{const n=document.documentElement.dataset.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=n;try{localStorage.setItem('rmc-theme',n)}catch(e){}setT();};
+</script>
+</body>
+</html>
