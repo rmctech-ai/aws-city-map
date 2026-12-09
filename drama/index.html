@@ -75,6 +75,14 @@ main{max-width:1060px;margin:0 auto;padding:14px}
 .bigplay{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:12px;background:rgba(5,8,14,.72);z-index:5;cursor:pointer;color:#fff;border:0;width:100%;font:inherit}
 .bigplay b{font-size:60px;line-height:1}.bigplay span{font-size:15px;opacity:.85}
 @media(max-width:640px){.screen{aspect-ratio:9/16;max-height:none}.pr span{font-size:10.5px;padding:2px 7px}.vis{gap:7px}.mem{font-size:15px}.vis{inset:70px 4% 110px}.sc{display:none}.lst b{min-width:40%}.mem{padding:10px 12px}}
+#player:fullscreen,#player.pseudo-fs{position:fixed;inset:0;z-index:50;background:#000;display:flex;flex-direction:column;padding:8px 10px;margin:0;overflow:auto}
+#player:fullscreen .screen,#player.pseudo-fs .screen{flex:1;aspect-ratio:auto;max-height:none;min-height:0;border-radius:8px}
+#player:fullscreen .ctl,#player.pseudo-fs .ctl{flex:none}
+#player:fullscreen .bar,#player.pseudo-fs .bar{flex:none}
+#player:fullscreen .subs,#player.pseudo-fs .subs{--fs:1.6}
+#player:fullscreen .vis,#player.pseudo-fs .vis{inset:56px 6% 150px}
+#player:fullscreen .lst div,#player.pseudo-fs .lst div{font-size:clamp(14px,1.9vw,24px)}
+#player:fullscreen .ctl .btn,#player.pseudo-fs .ctl .btn{background:#121826;color:#e8edf6}
 .bar{height:6px;background:var(--line);border-radius:3px;margin:10px 0 8px;cursor:pointer;position:relative}
 .bar i{position:absolute;left:0;top:0;bottom:0;background:var(--acc);border-radius:3px;transition:width .3s}
 .ctl{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
@@ -107,6 +115,7 @@ footer{max-width:1060px;margin:10px auto 30px;padding:0 14px;font-size:12px;colo
 </header>
 <main>
   <div class="eps" id="eps"></div>
+  <div id="player">
   <div class="screen" id="screen">
     <div class="cast" id="cast"><span data-w="NAR">🎙️ Narrator</span><span data-w="ROSA">👩 Aling Rosa</span><span data-w="MIGS">🧑‍💻 Migs</span></div><div class="sc" id="sc"></div>
     <div class="vis" id="vis"></div>
@@ -126,6 +135,8 @@ footer{max-width:1060px;margin:10px auto 30px;padding:0 14px;font-size:12px;colo
     <button class="btn" id="vbtn" type="button" title="Choose the three voices">🎭 Voices</button>
     <span class="sp"></span>
     <a class="btn lnk" id="open" href="#" target="_blank" rel="noopener" hidden>🧠 Open in Reviewer</a>
+    <button class="btn" id="fs" type="button" title="Full screen (F)">⛶ Full screen</button>
+  </div>
   </div>
   <div class="card vpanel" id="vpanel" hidden><h3>🎭 Choose the three voices</h3><p class="note">Pick a different voice for each character. Microsoft Edge has the most natural voices: look for "Natural" or "Online", including the English (Philippines) voices Rosa and James.</p><div id="vrows"></div></div>
   <p class="note" id="vnote"></p>
@@ -247,7 +258,8 @@ function showLine(it){
   $('sen').innerHTML=it?`<span class="nm ${it.who}">${NAME[it.who]}:</span>${esc(it.en)}`:'';
   $('stl').textContent=it?it.tl:'';
   [...$('cast').children].forEach(c=>c.classList.toggle('on',!!it&&c.dataset.w===it.who));
-  document.querySelectorAll('#vis .lst div').forEach(d=>{const b=d.querySelector('b');d.classList.toggle('hot',!!it&&!!b&&it.en.startsWith(b.textContent+':'));});
+  const rows=[...document.querySelectorAll('#vis .lst div')],hit=it&&rows.find(d=>{const b=d.querySelector('b');return b&&it.en.startsWith(b.textContent+':');});
+  if(!it||hit||it.who!=='MIGS')rows.forEach(d=>d.classList.toggle('hot',d===hit));
 }
 function render(){
   const s=S();
@@ -260,27 +272,32 @@ function render(){
   const cur=$('scl').children[i],box=$('scl');if(cur)box.scrollTop=cur.offsetTop-box.offsetTop-60;
 }
 const wait=(ms,my)=>new Promise(r=>{timer=setTimeout(()=>r(my===token),ms)});
-/* queue every chunk at once: the subtitle changes the moment each chunk starts speaking */
-function speak(list,my){
-  if(!voiceOn)return (async()=>{for(const it of list){if(my!==token)return false;showLine(it);if(!await wait(Math.max(1600,it.en.split(/\s+/).length*420/speed),my))return false;}return true;})();
+/* speak one chunk at a time; the subtitle changes when each chunk starts. Never cut speech on auto-advance. */
+function sayOne(it,my){
   return new Promise(res=>{
-    let ended=false;const end=ok=>{if(ended)return;ended=true;clearTimeout(guard);res(ok&&my===token);};
-    const words=list.reduce((n,it)=>n+it.en.split(/\s+/).length,0);
-    const guard=setTimeout(()=>end(true),words*700/speed+8000);
-    list.forEach((it,k)=>{
-      const u=new SpeechSynthesisUtterance(spoken(it.en)),v=VC[it.who];
-      if(v){u.voice=v;u.lang=v.lang;}else u.lang='en-US';
-      u.rate=rate(it.who);u.pitch=pitch(it.who);
-      u.onstart=()=>{if(my===token)showLine(it);};
-      u.onerror=e=>{if(e.error==='interrupted'||e.error==='canceled')end(false);else if(k===list.length-1)end(true);};
-      if(k===list.length-1)u.onend=()=>end(true);
-      try{synth.speak(u);}catch(err){end(true);}
-    });
+    if(my!==token)return res(false);
+    const text=spoken(it.en),u=new SpeechSynthesisUtterance(text),v=VC[it.who];
+    if(v){u.voice=v;u.lang=v.lang;}else u.lang='en-US';
+    u.rate=rate(it.who);u.pitch=pitch(it.who);
+    let done=false;const fin=ok=>{if(done)return;done=true;clearTimeout(g);res(ok&&my===token);};
+    const g=setTimeout(()=>fin(true),text.split(/\s+/).length*900/speed+6000); /* fallback only; never cancels speech */
+    u.onstart=()=>{if(my===token)showLine(it);};
+    u.onend=()=>fin(true);
+    u.onerror=e=>fin(!(e.error==='interrupted'||e.error==='canceled'));
+    try{synth.speak(u);}catch(err){fin(true);}
   });
+}
+async function speak(list,my){
+  for(const it of list){
+    if(my!==token)return false;
+    if(!voiceOn){showLine(it);if(!await wait(Math.max(1600,it.en.split(/\s+/).length*420/speed),my))return false;continue;}
+    if(!await sayOne(it,my))return false;
+  }
+  if(voiceOn){for(let t=0;t<60&&synth.speaking;t++){if(!await wait(250,my))return false;}} /* let the last words finish */
+  return true;
 }
 async function playScene(){
   const my=++token;const s=S();render();
-  if(voiceOn){synth.cancel();if(!await wait(120,my))return;}
   if(!await speak(items(s.l),my))return;
   if(s.a){
     for(let c=5;c>0;c--){if($('cd'))$('cd').textContent=c;if(!await wait(1000,my))return;}
@@ -291,10 +308,22 @@ async function playScene(){
   if(i<ep.scenes.length-1){i++;st[ep.id]=Object.assign(st[ep.id]||{},{at:i});save();playScene();}
   else{playing=false;syncBtn();st[ep.id]=Object.assign(st[ep.id]||{},{done:true,at:0});save();renderEps();showLine(null);$('bigtxt').textContent='Replay the episode · or take the Domain check below';$('big').hidden=false;$('quiz').scrollIntoView({behavior:'smooth',block:'start'});}
 }
+const fsEl=$('player');
+function fsOn(){return document.fullscreenElement===fsEl||fsEl.classList.contains('pseudo-fs');}
+function fsSync(){$('fs').textContent=fsOn()?'✕ Exit full screen':'⛶ Full screen';}
+function toggleFs(){
+  if(fsOn()){if(document.fullscreenElement)document.exitFullscreen();fsEl.classList.remove('pseudo-fs');}
+  else if(fsEl.requestFullscreen){fsEl.requestFullscreen().catch(()=>fsEl.classList.add('pseudo-fs'));}
+  else fsEl.classList.add('pseudo-fs');
+  setTimeout(fsSync,100);
+}
+document.addEventListener('fullscreenchange',fsSync);
+$('fs').onclick=toggleFs;
+$('screen').ondblclick=toggleFs;
 function stop(){token++;clearTimeout(timer);if(synth)synth.cancel();playing=false;syncBtn();}
 function syncBtn(){$('play').textContent=playing?'⏸ Pause':'▶ Play';}
 function go(n,auto){n=Math.max(0,Math.min(ep.scenes.length-1,n));stop();i=n;st[ep.id]=Object.assign(st[ep.id]||{},{at:i});save();
-  if(auto){playing=true;syncBtn();$('big').hidden=true;playScene();}else render();}
+  if(auto){playing=true;syncBtn();$('big').hidden=true;setTimeout(playScene,150);}else render();}
 function toggle(){if(playing)stop();else{playing=true;syncBtn();$('big').hidden=true;playScene();}}
 $('big').onclick=toggle;
 $('play').onclick=toggle;
@@ -305,7 +334,7 @@ $('voice').onclick=()=>{voiceOn=!voiceOn;$('voice').classList.toggle('on',voiceO
 $('bar').onclick=e=>{const r=$('bar').getBoundingClientRect();go(Math.floor((e.clientX-r.left)/r.width*ep.scenes.length),playing);};
 $('scl').onclick=e=>{const li=e.target.closest('li');if(li)go(+li.dataset.i,true);};
 document.addEventListener('keydown',e=>{if(/INPUT|SELECT|TEXTAREA|BUTTON/.test(e.target.tagName)&&e.key===' ')return;if(/INPUT|SELECT|TEXTAREA/.test(e.target.tagName))return;
-  if(e.key===' '){e.preventDefault();toggle();}else if(e.key==='ArrowRight')go(i+1,playing);else if(e.key==='ArrowLeft')go(i-1,playing);else if(e.key==='r'||e.key==='R')go(i,true);});
+  if(e.key===' '){e.preventDefault();toggle();}else if(e.key==='ArrowRight')go(i+1,playing);else if(e.key==='ArrowLeft')go(i-1,playing);else if(e.key==='r'||e.key==='R')go(i,true);else if(e.key==='f'||e.key==='F')toggleFs();else if(e.key==='Escape'&&fsEl.classList.contains('pseudo-fs')){fsEl.classList.remove('pseudo-fs');fsSync();}});
 let mins=0;
 function setLen(){const w=ep.scenes.reduce((n,s)=>n+[...s.l,...(s.a||[])].reduce((m,l)=>m+l[1].split(/\s+/).length,0),0);
   mins=Math.round(w/(150*.93*speed)+ep.scenes.length*1.4/60+ep.scenes.filter(s=>s.a).length*5/60);}
