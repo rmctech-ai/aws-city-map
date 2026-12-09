@@ -46,6 +46,7 @@ main{max-width:1060px;margin:0 auto;padding:14px}
 .emo{font-size:clamp(44px,9vw,88px);line-height:1;animation:bob 3s ease-in-out infinite}
 @keyframes bob{50%{transform:translateY(-6px)}}
 .vh{font-size:clamp(20px,3.6vw,38px);font-weight:800;margin:0}
+.vis{overflow:hidden}.vis .vh{zoom:var(--k,1)}.pr span,.chip{zoom:var(--k,1)}
 .vs{font-size:clamp(14px,2vw,20px);opacity:.8;margin:0}
 .mem{max-width:820px;background:rgba(255,153,0,.12);border:2px solid var(--acc);border-radius:14px;padding:12px 18px;font-size:clamp(15px,2.3vw,24px);font-weight:700}
 .mem small{display:block;font-size:12px;letter-spacing:.1em;color:var(--acc);font-weight:800}
@@ -60,7 +61,7 @@ main{max-width:1060px;margin:0 auto;padding:14px}
 .vsbox b{display:block;font-size:clamp(20px,3.4vw,34px)}.vsbox i{display:block;font-style:normal;font-size:clamp(14px,2vw,20px);font-weight:700}.vsbox em{font-size:clamp(12px,1.6vw,16px);opacity:.8}
 .vsx{align-self:center;font-weight:900;color:var(--acc)}
 .lst{width:100%;max-width:860px;display:grid;gap:5px;text-align:left}
-.lst div{display:flex;gap:10px;align-items:baseline;background:rgba(127,140,160,.12);border-radius:8px;padding:4px 10px;font-size:clamp(12px,1.75vw,17px);opacity:0;animation:rise .4s ease forwards}
+.lst div{display:flex;gap:10px;align-items:baseline;background:rgba(127,140,160,.12);border-radius:8px;padding:4px 10px;font-size:calc(var(--k,1)*clamp(12px,1.75vw,17px));opacity:0;animation:rise .4s ease forwards}
 .lst b{color:var(--acc);min-width:28%;flex:none}
 .lst div.hot{outline:2px solid var(--acc);background:rgba(255,153,0,.2)}
 .qq{font-size:clamp(17px,2.8vw,28px);font-weight:700;max-width:860px}
@@ -81,7 +82,7 @@ main{max-width:1060px;margin:0 auto;padding:14px}
 #player:fullscreen .bar,#player.pseudo-fs .bar{flex:none}
 #player:fullscreen .subs,#player.pseudo-fs .subs{--fs:1.6}
 #player:fullscreen .vis,#player.pseudo-fs .vis{inset:56px 6% 150px}
-#player:fullscreen .lst div,#player.pseudo-fs .lst div{font-size:clamp(14px,1.9vw,24px)}
+#player:fullscreen .lst div,#player.pseudo-fs .lst div{font-size:calc(var(--k,1)*clamp(14px,1.9vw,24px))}
 #player:fullscreen .ctl .btn,#player.pseudo-fs .ctl .btn{background:#121826;color:#e8edf6}
 .bar{height:6px;background:var(--line);border-radius:3px;margin:10px 0 8px;cursor:pointer;position:relative}
 .bar i{position:absolute;left:0;top:0;bottom:0;background:var(--acc);border-radius:3px;transition:width .3s}
@@ -179,7 +180,7 @@ function renderEps(){
 $('eps').onclick=e=>{const b=e.target.closest('[data-ep]');if(!b||b.disabled)return;const x=byN(+b.dataset.ep);if(x&&x!==ep){stop();ep=x;history.replaceState(null,'','?ep='+x.n);load(0);}};
 
 /* speech text: say acronyms letter by letter, keep the subtitles as written */
-const SAY=[[/12\.12/g,'twelve twelve'],[/\bAWS\b/g,'A W S'],[/\bEC2\b/g,'E C 2'],[/\bRDS\b/g,'R D S'],[/\bTCO\b/g,'T C O'],[/\bBYOL\b/g,'B Y O L'],[/\bIaaS\b/g,'I A A S'],[/\bPaaS\b/g,'P A A S'],[/\bSaaS\b/g,'sass'],[/\bCAF\b/g,'C A F'],[/\bDMS\b/g,'D M S'],[/\bSCT\b/g,'S C T'],[/\bCPU\b/g,'C P U'],[/\bESG\b/g,'E S G'],[/\bMulti-AZ\b/g,'multi A Z'],[/\bMySQL\b/g,'my S Q L'],[/\bCROPS\b/g,'crops'],[/\bIT\b/g,'I T'],[/\bGB\b/g,'gigabytes'],[/\bCapEx\b/g,'cap ex'],[/\bOpEx\b/g,'op ex'],[/\bVMs\b/g,'V Ms'],[/\bkakanin\b/g,'kaka neen'],[/\bIAM\b/g,'I A M'],[/\bMFA\b/g,'M F A'],[/\bSCPs\b/g,'S C Ps'],[/\bKMS\b/g,'K M S'],[/\bCloudHSM\b/g,'Cloud H S M'],[/\bACM\b/g,'A C M'],[/\bHTTPS\b/g,'H T T P S'],[/\bTLS\b/g,'T L S'],[/\bWAF\b/g,'W A F'],[/\bDDoS\b/g,'D DoS'],[/\bSQL\b/g,'S Q L'],[/\bSOC\b/g,'S O C'],[/\bISO\b/g,'I S O'],[/\bPCI\b/g,'P C I'],[/\bACL\b/g,'A C L'],[/\bAPI\b/g,'A P I'],[/\bSDKs\b/g,'S D Ks'],[/\bVPC\b/g,'V P C'],[/\bEBS\b/g,'E B S'],[/\bCCTV\b/g,'C C T V'],[/\bJSON\b/g,'jason'],[/\bOS\b/g,'O S'],[/\bCLI\b/g,'C L I'],[/\bSDKs?\b/g,m=>m.length>3?'S D Ks':'S D K'],[/\bAZs\b/g,'A Zs'],[/\bAZ\b/g,'A Z'],[/\bEFS\b/g,'E F S'],[/\bFSx\b/g,'F S x'],[/\bECS\b/g,'E C S'],[/\bEKS\b/g,'E K S'],[/\bECR\b/g,'E C R'],[/\bALB\b/g,'A L B'],[/\bNLB\b/g,'N L B'],[/\bTCP\b/g,'T C P'],[/\bUDP\b/g,'U D P'],[/\bHTTP\b/g,'H T T P'],[/\bGPUs?\b/g,m=>m.length>3?'G P Us':'G P U'],[/\bIA\b/g,'I A'],[/\bZFS\b/g,'Z F S'],[/\bURL\b/g,'U R L'],[/\bONTAP\b/g,'on tap'],[/\bVPCs\b/g,'V P Cs'],[/\bNAT\b/g,'nat'],[/\bDNS\b/g,'D N S'],[/\bCDN\b/g,'C D N'],[/\bVPN\b/g,'V P N'],[/\bIPs?\b/g,m=>m.length>2?'I Ps':'I P'],[/\bOSS\b/g,'O S S'],[/\bDb2\b/g,'D B 2'],[/\bETL\b/g,'E T L'],[/\bEMR\b/g,'E M R'],[/\bSQS\b/g,'S Q S'],[/\bSNS\b/g,'S N S'],[/\bSES\b/g,'S E S'],[/CI\/CD/g,'C I C D'],[/\bCDK\b/g,'C D K'],[/\bSSH\b/g,'S S H'],[/\bIoT\b/g,'I O T'],[/\bISVs\b/g,'I S Vs'],[/\bAPN\b/g,'A P N'],[/\bSMS\b/g,'S M S'],[/\bML\b/g,'M L'],[/re:Post/g,'re post'],[/\bPDFs\b/g,'P D Fs'],[/\bRAM\b/g,'ram'],[/\bK8s\b/g,'K 8 s'],[/\bPII\b/g,'P I I'],[/\bCVEs?\b/g,'C V E'],[/\bNFS\b/g,'N F S'],[/\bSMB\b/g,'S M B'],[/\bMQTT\b/g,'M Q T T'],[/\bOCR\b/g,'O C R'],[/\bVDI\b/g,'V D I'],[/\bBI\b/g,'B I'],[/\bRPO\b/g,'R P O'],[/\bHSM\b/g,'H S M'],[/\bSSL\b/g,'S S L'],[/\bISV\b/g,'I S V'],[/\bREST\b/g,'rest'],[/\bpasalubong\b/gi,'pah-sah-loo-bong'],[/\bTita\b/g,'Teeta']];
+const SAY=[[/12\.12/g,'twelve twelve'],[/\bAWS\b/g,'A W S'],[/\bEC2\b/g,'E C 2'],[/\bRDS\b/g,'R D S'],[/\bTCO\b/g,'T C O'],[/\bBYOL\b/g,'B Y O L'],[/\bIaaS\b/g,'I A A S'],[/\bPaaS\b/g,'P A A S'],[/\bSaaS\b/g,'sass'],[/\bCAF\b/g,'C A F'],[/\bDMS\b/g,'D M S'],[/\bSCT\b/g,'S C T'],[/\bCPU\b/g,'C P U'],[/\bESG\b/g,'E S G'],[/\bMulti-AZ\b/g,'multi A Z'],[/\bMySQL\b/g,'my S Q L'],[/\bCROPS\b/g,'crops'],[/\bIT\b/g,'I T'],[/\bGB\b/g,'gigabytes'],[/\bCapEx\b/g,'cap ex'],[/\bOpEx\b/g,'op ex'],[/\bVMs\b/g,'V Ms'],[/\bkakanin\b/g,'kaka neen'],[/\bIAM\b/g,'I A M'],[/\bMFA\b/g,'M F A'],[/\bSCPs\b/g,'S C Ps'],[/\bKMS\b/g,'K M S'],[/\bCloudHSM\b/g,'Cloud H S M'],[/\bACM\b/g,'A C M'],[/\bHTTPS\b/g,'H T T P S'],[/\bTLS\b/g,'T L S'],[/\bWAF\b/g,'W A F'],[/\bDDoS\b/g,'D DoS'],[/\bSQL\b/g,'S Q L'],[/\bSOC\b/g,'S O C'],[/\bISO\b/g,'I S O'],[/\bPCI\b/g,'P C I'],[/\bACL\b/g,'A C L'],[/\bAPI\b/g,'A P I'],[/\bSDKs\b/g,'S D Ks'],[/\bVPC\b/g,'V P C'],[/\bEBS\b/g,'E B S'],[/\bCCTV\b/g,'C C T V'],[/\bJSON\b/g,'jason'],[/\bOS\b/g,'O S'],[/\bCLI\b/g,'C L I'],[/\bSDKs?\b/g,m=>m.length>3?'S D Ks':'S D K'],[/\bAZs\b/g,'A Zs'],[/\bAZ\b/g,'A Z'],[/\bEFS\b/g,'E F S'],[/\bFSx\b/g,'F S x'],[/\bECS\b/g,'E C S'],[/\bEKS\b/g,'E K S'],[/\bECR\b/g,'E C R'],[/\bALB\b/g,'A L B'],[/\bNLB\b/g,'N L B'],[/\bTCP\b/g,'T C P'],[/\bUDP\b/g,'U D P'],[/\bHTTP\b/g,'H T T P'],[/\bGPUs?\b/g,m=>m.length>3?'G P Us':'G P U'],[/\bIA\b/g,'I A'],[/\bZFS\b/g,'Z F S'],[/\bURL\b/g,'U R L'],[/\bONTAP\b/g,'on tap'],[/\bVPCs\b/g,'V P Cs'],[/\bNAT\b/g,'nat'],[/\bDNS\b/g,'D N S'],[/\bCDN\b/g,'C D N'],[/\bVPN\b/g,'V P N'],[/\bIPs?\b/g,m=>m.length>2?'I Ps':'I P'],[/\bOSS\b/g,'O S S'],[/\bDb2\b/g,'D B 2'],[/\bETL\b/g,'E T L'],[/\bEMR\b/g,'E M R'],[/\bSQS\b/g,'S Q S'],[/\bSNS\b/g,'S N S'],[/\bSES\b/g,'S E S'],[/CI\/CD/g,'C I C D'],[/\bCDK\b/g,'C D K'],[/\bSSH\b/g,'S S H'],[/\bIoT\b/g,'I O T'],[/\bISVs\b/g,'I S Vs'],[/\bAPN\b/g,'A P N'],[/\bSMS\b/g,'S M S'],[/\bML\b/g,'M L'],[/re:Post/g,'re post'],[/\bPDFs\b/g,'P D Fs'],[/\bRAM\b/g,'ram'],[/\bK8s\b/g,'K 8 s'],[/\bPII\b/g,'P I I'],[/\bCVEs?\b/g,'C V E'],[/\bNFS\b/g,'N F S'],[/\bSMB\b/g,'S M B'],[/\bMQTT\b/g,'M Q T T'],[/\bOCR\b/g,'O C R'],[/\bVDI\b/g,'V D I'],[/\bBI\b/g,'B I'],[/\bRPO\b/g,'R P O'],[/\bHSM\b/g,'H S M'],[/\bSSL\b/g,'S S L'],[/\bISV\b/g,'I S V'],[/\bREST\b/g,'rest'],[/\bIaC\b/g,'I A C'],[/\bTAM\b/g,'tam'],[/\bROI\b/g,'R O I'],[/\bpasalubong\b/gi,'pah-sah-loo-bong'],[/\bTita\b/g,'Teeta']];
 const spoken=t=>SAY.reduce((x,[r,w])=>x.replace(r,w),t);
 /* split into short chunks: whole sentences, and long sentences at commas, so no browser cuts them off */
 function chunks(t){
@@ -261,10 +262,14 @@ function showLine(it){
   const rows=[...document.querySelectorAll('#vis .lst div')],hit=it&&rows.find(d=>{const b=d.querySelector('b');return b&&it.en.startsWith(b.textContent+':');});
   if(!it||hit||it.who!=='MIGS')rows.forEach(d=>d.classList.toggle('hot',d===hit));
 }
+function fitVis(){const v=$('vis');let k=1;v.style.setProperty('--k',k);
+  while(v.scrollHeight>v.clientHeight+2&&k>0.5){k-=0.05;v.style.setProperty('--k',k.toFixed(2));}}
+window.addEventListener('resize',()=>fitVis());document.addEventListener('fullscreenchange',()=>setTimeout(fitVis,150));
 function render(){
   const s=S();
   $('sc').textContent=`${ep.sub} · scene ${i+1}/${ep.scenes.length}`;
   const v=$('vis');v.classList.remove('in');v.innerHTML=visual(s.v);void v.offsetWidth;v.classList.add('in');
+  fitVis();
   showLine(items(s.l)[0]);
   $('barf').style.width=((i+1)/ep.scenes.length*100)+'%';
   if(s.link){$('open').hidden=false;$('open').href=s.link;}else $('open').hidden=true;
@@ -315,7 +320,7 @@ function toggleFs(){
   if(fsOn()){if(document.fullscreenElement)document.exitFullscreen();fsEl.classList.remove('pseudo-fs');}
   else if(fsEl.requestFullscreen){fsEl.requestFullscreen().catch(()=>fsEl.classList.add('pseudo-fs'));}
   else fsEl.classList.add('pseudo-fs');
-  setTimeout(fsSync,100);
+  setTimeout(()=>{fsSync();fitVis();},150);
 }
 document.addEventListener('fullscreenchange',fsSync);
 $('fs').onclick=toggleFs;

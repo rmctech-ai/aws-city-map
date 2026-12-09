@@ -10,7 +10,7 @@
   const S = [
     { v: { t: 'title', e: '🔍', h: 'Episode 8', s: 'Hanapin ang Clue' }, l: [
       ['NAR', 'Welcome to the bonus episode of AWS Exam Drama: Find the Clue.', 'Maligayang pagdating sa bonus episode ng AWS Exam Drama: Hanapin ang Clue.'],
-      ['NAR', 'First, you will learn how every exam question is built, and the six traps the wrong answers use. Then we go through all one hundred and eleven in-scope services from exam guide version one point three, each with its best use and its clue words.', 'Una, matututunan mo kung paano binubuo ang bawat tanong sa exam, at ang anim na patibong ng mga maling sagot. Saka natin dadaanan ang lahat ng isandaan at labing-isang in-scope services mula sa exam guide version one point three, kasama ang pinakamainam na gamit at clue words ng bawat isa.']] },
+      ['NAR', 'First, you will learn how every exam question is built, and the six traps the wrong answers use. Then we go through all one hundred and eleven in-scope services from exam guide version one point three, plus every framework, model, pricing option and help resource the guide lists, each with its best use and its clue words.', 'Una, matututunan mo kung paano binubuo ang bawat tanong sa exam, at ang anim na patibong ng mga maling sagot. Saka natin dadaanan ang lahat ng isandaan at labing-isang in-scope services mula sa exam guide version one point three, pati ang bawat framework, model, pricing option at help resource na nakalista sa guide, kasama ang pinakamainam na gamit at clue words ng bawat isa.']] },
 
     { v: { t: 'big', e: '😟', h: 'Migs is nervous', s: '"What if they ask it differently?"' }, l: [
       ['MIGS', 'Tita, I know the services. But what if the exam asks the same thing in a completely different way?', 'Tita, alam ko ang mga serbisyo. Pero paano kung tanungin ng exam ang parehong bagay sa ibang paraan?'],
@@ -194,6 +194,136 @@
       ['AWS Backup', 'central backups across services', 'centralized backup, backup policy, many services', 'sentral na backups'],
       ['AWS Elastic Disaster Recovery', 'replicates servers for fast recovery', 'disaster recovery, failover servers, low RPO', 'kinokopya ang servers para mabilis makabawi']], 'Storage: ang bodega.', '../reviewer/#hk-storage'),
 
+    { v: { t: 'big', e: '🧭', h: 'Part 2B · Frameworks, concepts and resources', s: 'Not separate services, but the exam asks about every one' }, l: [
+      ['NAR', 'Part two B. Some of the most tested topics are not services at all: frameworks, models, pricing options, features and help resources. The exam guide lists them under technologies and concepts. Here they all are, with the same best use and clue words.', 'Part two B. Ang ilan sa pinakamadalas itanong ay hindi mga serbisyo: frameworks, models, pricing options, features at help resources. Nakalista ang mga ito sa exam guide bilang technologies and concepts. Narito ang lahat, kasama ang parehong pinakamainam na gamit at clue words.']] },
+
+    svc('The six advantages of cloud computing', 'The six advantages of cloud computing.', [
+      ['Trade fixed expense for variable expense', 'pay only when you use it, instead of buying servers first', 'CapEx to OpEx, pay as you go, no upfront cost', 'bayad lang kapag ginamit'],
+      ['Benefit from massive economies of scale', 'AWS buys in bulk, so prices are lower', 'aggregated usage, lower variable cost', 'mas mura dahil maramihan ang bili ng AWS'],
+      ['Stop guessing capacity', 'add and remove capacity as demand changes', 'idle servers, over-provisioning, capacity planning', 'magdagdag at magbawas ng kapasidad ayon sa demand'],
+      ['Increase speed and agility', 'new resources in minutes, so you experiment faster', 'minutes not weeks, experiment, innovate faster', 'bagong resources sa ilang minuto'],
+      ['Stop spending money running and maintaining data centers', 'let AWS do the heavy lifting', 'undifferentiated heavy lifting, racking and powering servers', 'hayaang ang AWS ang gumawa ng mabigat na trabaho'],
+      ['Go global in minutes', 'deploy in Regions near your customers', 'worldwide users, lower latency, multiple Regions', 'mag-deploy sa mga Region malapit sa customers']], 'Ang anim na advantage ng cloud computing.', '../reviewer/#hk-adv'),
+
+    svc('AWS Well-Architected Framework: the 6 pillars', 'The AWS Well-Architected Framework, with your memory lines. Remember CROPS plus S.', [
+      ['Operational excellence', 'Run and improve: infrastructure as code, small frequent changes, learn from failures', 'observability, safely automate, frequent small reversible changes, anticipate failure', 'patakbuhin at pagbutihin'],
+      ['Security', 'Protect data and systems: least privilege, encryption, traceability (logs)', 'strong identity foundation, traceability, security at all layers, keep people away from data', 'protektahan ang data at systems'],
+      ['Reliability', 'Recover from failure: Multi-AZ, automatic recovery, tested backups', 'automatically recover, test recovery procedures, scale horizontally, stop guessing capacity', 'makabawi sa pagkasira'],
+      ['Performance efficiency', 'Right resource for the job: serverless, right instance type, go global in minutes', 'democratize advanced technologies, serverless, experiment more often, mechanical sympathy', 'tamang resource sa trabaho'],
+      ['Cost optimization', 'No waste: pay for what you use, rightsize, analyze spending', 'Cloud Financial Management, consumption model, attribute expenditure', 'walang sayang'],
+      ['Sustainability', 'Less energy and impact: high utilization, efficient hardware (Graviton), delete unused data', 'maximize utilization, sustainability goals, reduce downstream impact', 'mas kaunting enerhiya at epekto']], 'Ang AWS Well-Architected Framework, kasama ang mga pangtanda mo. Tandaan ang CROPS plus S.', '../reviewer/#hk-wa'),
+
+    svc('AWS Cloud Adoption Framework (AWS CAF)', 'The AWS Cloud Adoption Framework. Business side first, then the technical side.', [
+      ['Business perspective', 'the business case and return on investment', 'business case, ROI, business outcomes, strategy', 'business case at ROI'],
+      ['People perspective', 'training, skills and culture change', 'training, skills gap, culture, change management', 'training, skills at kultura'],
+      ['Governance perspective', 'risk, budget and program management', 'risk, budget, program management, align IT with business', 'risk, budget at program management'],
+      ['Platform perspective', 'architecture and building the infrastructure', 'architecture, infrastructure, provisioning, modern apps', 'architecture at pagbuo ng infrastructure'],
+      ['Security perspective', 'identity, threat detection and data protection', 'identity, threat detection, data protection, incident response', 'identity, threat detection at data protection'],
+      ['Operations perspective', 'running and monitoring day to day', 'monitoring, incidents, day-to-day operations', 'araw-araw na pagpapatakbo at monitoring'],
+      ['CAF business outcomes', 'the four benefits of adopting the cloud', 'reduced business risk, improved ESG performance, increased revenue, increased operational efficiency', 'ang apat na benepisyo'],
+      ['CAF journey', 'the four phases of transformation', 'envision, align, launch, scale', 'ang apat na yugto']], 'Ang AWS Cloud Adoption Framework. Una ang pang-negosyo, saka ang teknikal.', '../reviewer/#hk-caf'),
+
+    svc('Migration strategies: the 7 Rs', 'The seven Rs of migration, from least to most effort.', [
+      ['Retire', 'turn the application off', 'no longer needed, decommission', 'patayin ang application'],
+      ['Retain', 'keep it on-premises for now', 'not ready, revisit later, keep as is', 'iwan muna sa on-premises'],
+      ['Rehost', 'lift and shift to EC2 with no changes', 'lift and shift, no code changes, as quickly as possible', 'lift and shift nang walang binago'],
+      ['Relocate', 'move VMware machines to VMware Cloud on AWS', 'VMware, hypervisor-level move', 'ilipat ang VMware machines'],
+      ['Replatform', 'a small change to a managed service', 'lift, tinker and shift, self-managed database to RDS', 'kaunting pagbabago papunta sa managed service'],
+      ['Repurchase', 'switch to a SaaS product', 'drop and shop, buy SaaS, replace with a product', 'lumipat sa SaaS product'],
+      ['Refactor', 'rebuild it cloud-native', 're-architect, serverless, microservices', 'buuin ulit nang cloud-native']], 'Ang pitong R ng migration, mula pinakamaliit hanggang pinakamalaking trabaho.', '../reviewer/#hk-7r'),
+
+    svc('Cloud models and economics', 'Cloud models and cloud economics.', [
+      ['Shared responsibility model', 'AWS secures OF the cloud; the customer secures IN the cloud', 'who is responsible, patching, physical security', 'AWS ang OF, customer ang IN'],
+      ['IaaS', 'infrastructure: you manage the operating system and up, like EC2', 'most control, virtual servers', 'infrastructure, ikaw ang bahala sa OS'],
+      ['PaaS', 'platform: you manage only the code, like Elastic Beanstalk', 'just deploy code, no OS to manage', 'platform, code lang ang sa iyo'],
+      ['SaaS', 'software: you just use the finished app', 'finished application, subscription', 'software na handa nang gamitin'],
+      ['Deployment models', 'cloud, hybrid, or on-premises', 'all in AWS, some on-premises connected, private data center', 'cloud, hybrid o on-premises'],
+      ['Total cost of ownership', 'compare every on-premises cost with the AWS bill', 'TCO, power, cooling, staff, space, business case', 'ikumpara ang lahat ng gastos'],
+      ['BYOL or license included', 'reuse your licenses, or pay for them in the hourly price', 'bring your own license, license included', 'gamitin ang lisensya mo, o kasama na sa presyo'],
+      ['Rightsizing', 'match the resource size to the real need', 'over-provisioned, low utilization, downsize', 'itugma ang laki sa totoong kailangan']], 'Cloud models at cloud economics.', '../reviewer/#hk-models'),
+
+    svc('Global infrastructure', 'The AWS global infrastructure.', [
+      ['Region', 'a geographic area with multiple Availability Zones', 'choose by compliance, latency, service availability, price', 'heograpikong lugar na may maraming AZ'],
+      ['Availability Zone', 'one or more separate data centers in a Region', 'isolated, redundant power and network', 'isa o higit pang hiwalay na data center'],
+      ['Edge location', 'a site near users that caches content', 'CloudFront, cache, close to users', 'site malapit sa users na may kopya ng content'],
+      ['Local Zones', 'AWS compute close to big cities', 'single-digit millisecond latency near a city', 'AWS compute malapit sa malalaking lungsod'],
+      ['Multi-AZ', 'run across Availability Zones for high availability', 'highly available, survive a data center failure', 'maraming AZ para sa high availability'],
+      ['Multi-Region', 'run across Regions for disaster recovery and global reach', 'disaster recovery, Region failure, global users', 'maraming Region para sa disaster recovery']], 'Ang AWS global infrastructure.', '../reviewer/#hk-global'),
+
+    svc('EC2 instance families and load balancers', 'EC2 instance families, and the load balancers.', [
+      ['General purpose', 'balanced CPU and memory', 'web servers, small databases, balanced', 'balanseng CPU at memory'],
+      ['Compute optimized', 'lots of CPU', 'batch processing, gaming servers, high performance computing', 'maraming CPU'],
+      ['Memory optimized', 'lots of memory', 'in-memory database, large caches', 'maraming memory'],
+      ['Storage optimized', 'fast local disks', 'data warehouse, high disk input and output', 'mabilis na local disks'],
+      ['Accelerated computing', 'GPUs', 'machine learning training, graphics, GPU', 'may GPUs'],
+      ['Application Load Balancer', 'web traffic at layer seven', 'HTTP, HTTPS, route by URL path or host', 'web traffic sa layer seven'],
+      ['Network Load Balancer', 'TCP and UDP at layer four', 'extreme performance, millions of requests, very low latency', 'TCP at UDP sa layer four'],
+      ['Gateway Load Balancer', 'sends traffic through third-party appliances', 'firewall appliances, inspection', 'dumadaan sa third-party appliances']], 'EC2 instance families, at ang load balancers.', '../reviewer/#hk-ec2types'),
+
+    svc('EC2 pricing models and the Free Tier', 'EC2 pricing models, and the Free Tier.', [
+      ['On-Demand', 'pay by the second, no commitment', 'short-term, unpredictable, cannot be interrupted', 'bayad kada segundo, walang commitment'],
+      ['Savings Plans', 'commit to a dollar amount per hour for one or three years', 'flexible, also Fargate and Lambda', 'pangako ng halaga kada oras'],
+      ['Reserved Instances', 'commit to a specific instance type for one or three years', 'steady state, always on, specific instance type', 'pangako sa partikular na instance type'],
+      ['Spot Instances', 'spare capacity, up to ninety percent off', 'interruptible, fault-tolerant, flexible start and end', 'sobrang kapasidad, malaking discount'],
+      ['Dedicated Hosts', 'a whole physical server for you', 'per-socket or per-core licenses, compliance', 'buong pisikal na server'],
+      ['Dedicated Instances', 'instances on hardware not shared with other customers', 'single-tenant hardware, no license control needed', 'hardware na hindi kahati ng iba'],
+      ['Capacity Reservations', 'guaranteed capacity in one Availability Zone', 'reserve capacity, no long-term commitment', 'garantisadong kapasidad'],
+      ['AWS Free Tier', 'try services free within limits', 'always free, free trials, credits for new accounts', 'subukan ang serbisyo nang libre']], 'EC2 pricing models, at ang Free Tier.', '../reviewer/#hk-price'),
+
+    svc('S3 storage classes', 'The S3 storage classes, from hot to cold.', [
+      ['S3 Standard', 'frequently accessed data', 'frequent access, active data', 'madalas buksan'],
+      ['S3 Intelligent-Tiering', 'moves data between tiers automatically', 'unknown or changing access pattern', 'awtomatikong inililipat ang data'],
+      ['S3 Standard-IA', 'infrequent access, needed fast, multiple AZs', 'infrequent, rapid access', 'bihira pero kailangan agad'],
+      ['S3 One Zone-IA', 'infrequent access in one AZ, lower cost', 're-creatable, non-critical, infrequent', 'bihira, iisang AZ, mas mura'],
+      ['S3 Express One Zone', 'the fastest S3, in one AZ', 'single-digit millisecond, most demanding apps', 'pinakamabilis na S3'],
+      ['S3 Glacier Instant Retrieval', 'archive you still need in milliseconds', 'archive, instant access, quarterly reads', 'archive na kailangan agad'],
+      ['S3 Glacier Flexible Retrieval', 'archive retrieved in minutes to hours', 'archive, minutes to hours, backups', 'archive na makukuha sa ilang oras'],
+      ['S3 Glacier Deep Archive', 'the lowest-cost archive', 'cheapest, 7 to 10 years, retrieval within 12 hours', 'pinakamurang archive']], 'Ang S3 storage classes, mula mainit hanggang malamig.', '../reviewer/#hk-s3'),
+
+    svc('Network and account building blocks', 'Network and account building blocks.', [
+      ['Public and private subnets', 'public for what the internet reaches, private for what stays hidden', 'web tier public, database private', 'public para sa naaabot, private para sa nakatago'],
+      ['Internet gateway', 'the door between a VPC and the internet', 'internet access, public subnet', 'pinto sa pagitan ng VPC at internet'],
+      ['NAT gateway', 'lets private resources go out, but nobody comes in', 'outbound only, updates from a private subnet', 'palabas lang para sa private resources'],
+      ['Route table', 'rules for where traffic goes', 'routing, which subnet goes where', 'patakaran kung saan pupunta ang traffic'],
+      ['Security group', 'instance firewall, stateful, allow rules only', 'instance level, stateful, allow', 'firewall ng instance'],
+      ['Network ACL', 'subnet firewall, stateless, allow and deny rules', 'subnet level, stateless, deny an IP', 'firewall ng subnet'],
+      ['VPC peering', 'a private link between two VPCs', 'connect two VPCs', 'pribadong link ng dalawang VPC'],
+      ['Root user', 'the account owner: MFA on, never for daily work', 'close account, change support plan, lock it away', 'may-ari ng account']], 'Network at account building blocks.', '../reviewer/#hk-net'),
+
+    svc('Building, moving data and watching costs', 'Building, moving data, and watching costs.', [
+      ['Infrastructure as code', 'define infrastructure in templates or code', 'IaC, repeatable, CloudFormation, CDK', 'infrastructure bilang template o code'],
+      ['APIs and SDKs', 'every AWS action is an API call; SDKs call them from your code', 'programmatic access, Python, JavaScript', 'API calls mula sa code mo'],
+      ['AWS Snowball', 'a rugged device to move terabytes offline', 'terabytes, limited bandwidth, offline transfer', 'device para maglipat ng terabytes'],
+      ['Database replication', 'keep a copy in sync during migration with AWS DMS', 'minimal downtime, continuous replication', 'sabay na kopya habang lumilipat'],
+      ['S3 Transfer Acceleration', 'faster long-distance uploads to S3 through edge locations', 'upload from far away, speed up transfers', 'mas mabilis na upload mula sa malayo'],
+      ['AWS Pricing Calculator', 'estimate costs before you build', 'estimate, before deploying, new workload', 'tantiyahin ang gastos bago bumuo'],
+      ['Cost allocation tags', 'track costs by project or department', 'cost by team, project, branch', 'subaybayan ang gastos ayon sa proyekto'],
+      ['Consolidated billing', 'one bill for all accounts, with volume discounts', 'AWS Organizations, one bill, shared discounts', 'iisang bill para sa lahat ng account']], 'Pagbuo, paglipat ng data, at pagbabantay sa gastos.', '../reviewer/#hk-costtools'),
+
+    svc('Data transfer, compliance and anomalies', 'Data transfer, compliance and cost anomalies.', [
+      ['Data transfer costs', 'data in is free; data out to the internet and between Regions is charged', 'egress, outbound, inter-Region', 'libre ang papasok, may bayad ang palabas'],
+      ['AWS Compliance', 'AWS is certified for many standards; you stay responsible for your own workload', 'compliance programs, shared responsibility', 'sertipikado ang AWS; ikaw pa rin ang bahala sa workload mo'],
+      ['Data residency', 'your data stays in the Region you choose', 'data must stay in a country, choose the Region', 'nananatili ang data sa Region na pinili mo'],
+      ['AWS Cost Anomaly Detection', 'machine learning spots unusual spending', 'unexpected spend, anomaly, alert', 'nakikita ang kakaibang gastos']], 'Data transfer, compliance at cost anomalies.', '../reviewer/#hk-billing'),
+
+    svc('AWS Support plans', 'The AWS Support plans, with the names from exam guide version one point three.', [
+      ['Basic Support', 'free: docs, re:Post, Health Dashboard, core Trusted Advisor checks', 'free, no technical cases, customer service', 'libre, walang technical cases'],
+      ['AWS Business Support+', 'twenty-four seven technical help and the full Trusted Advisor', 'production workloads, critical cases in thirty minutes', 'twenty-four seven na technical help'],
+      ['AWS Enterprise Support', 'a designated Technical Account Manager', 'TAM, business-critical, critical cases in fifteen minutes', 'may sariling Technical Account Manager'],
+      ['AWS Unified Operations', 'a whole dedicated operations team', 'mission-critical, critical cases in five minutes', 'buong dedicated team'],
+      ['AWS Support Center', 'open and track support cases', 'create a case, case history', 'magbukas at sumubaybay ng support cases'],
+      ['AWS Health API', 'feeds AWS health events into your own tools', 'programmatic health events, automate response', 'ipinapasok ang health events sa sarili mong tools']], 'Ang AWS Support plans, gamit ang mga pangalan sa exam guide version one point three.', '../reviewer/#hk-support'),
+
+    svc('Help, partners and resources', 'Help, partners and other resources.', [
+      ['AWS re:Post', 'community questions and answers', 'community, forum, ask other customers', 'tanong at sagot ng komunidad'],
+      ['AWS Knowledge Center', 'answers to the most common questions', 'frequently asked questions, how do I', 'sagot sa karaniwang tanong'],
+      ['AWS Prescriptive Guidance', 'proven strategies, guides and patterns from AWS', 'migration patterns, best-practice guides, step by step', 'subok na strategies at patterns mula sa AWS'],
+      ['AWS Security Center and Security Blog', 'security news, best practices and guides', 'security bulletins, best practices', 'security news at best practices'],
+      ['AWS Professional Services and solutions architects', 'AWS experts who help you plan and build', 'consulting, expert help, migration planning', 'mga eksperto ng AWS'],
+      ['AWS Partner Network', 'partners: software sellers and system integrators', 'ISV, system integrator, partner benefits: training, certification, events, volume discounts', 'mga partner ng AWS'],
+      ['AWS Marketplace', 'buy third-party software, billed through AWS', 'cost management, governance, entitlement, ISV software', 'bumili ng third-party software'],
+      ['AWS Trust and Safety team', 'report AWS resources used for abuse', 'spam, phishing, attacks from AWS IPs, report abuse', 'mag-report ng pang-aabuso']], 'Tulong, partners at iba pang resources.', '../reviewer/#hk-support'),
+
     { v: { t: 'list', h: 'Twins and cousins: the one deciding word', r: [['Elasticity vs Agility', 'how MUCH (shrinks) · how FAST (days not months)'], ['Scalability vs Elasticity', 'CAN grow · grows AND shrinks automatically'], ['High availability vs Fault tolerance', 'little downtime · NO interruption'], ['CloudTrail vs CloudWatch vs Config', 'WHO did it · HOW it performs · WHAT changed'], ['GuardDuty vs Inspector vs Macie', 'threats · vulnerabilities · personal data'], ['Shield vs WAF', 'DDoS flood · SQL injection'], ['Security group vs NACL', 'instance, allow only · subnet, deny'], ['Artifact vs Audit Manager', 'AWS\'s reports · YOUR audit evidence']] }, l: [
       ['NAR', 'Now the twins and cousins, each with the one word that decides. Elasticity versus agility: how much, versus how fast. Scalability versus elasticity: can grow, versus grows and shrinks automatically.', 'Ngayon, ang mga kambal at pinsan, bawat isa may iisang salitang nagpapasya. Elasticity laban sa agility: gaano karami, laban sa gaano kabilis. Scalability laban sa elasticity: kayang lumaki, laban sa kusang lumalaki at lumiliit.'],
       ['NAR', 'High availability versus fault tolerance: a little downtime, versus no interruption. CloudTrail, CloudWatch and Config: who did it, how it performs, and what changed.', 'High availability laban sa fault tolerance: kaunting downtime, laban sa walang abala. CloudTrail, CloudWatch at Config: sino ang gumawa, paano tumatakbo, at ano ang nagbago.'],
@@ -226,12 +356,12 @@
 
     { v: { t: 'big', e: '🏆', h: 'The words change. The clue does not.', s: 'Good luck on December 15!' }, l: [
       ['MIGS', 'Thank you, Tita. Now I am not afraid of new wording. I look for the need, the must, and the trap.', 'Salamat, Tita. Hindi na ako takot sa bagong pananalita. Hinahanap ko ang pangangailangan, ang dapat, at ang patibong.'],
-      ['NAR', 'The words change. The clue does not. Take the forty-question clue check below the video. Good luck on your exam.', 'Nagbabago ang mga salita. Hindi ang clue. Sagutin ang apatnapung tanong na clue check sa ibaba ng video. Good luck sa exam mo.']] }
+      ['NAR', 'The words change. The clue does not. Take the fifty-question clue check below the video. Good luck on your exam.', 'Nagbabago ang mga salita. Hindi ang clue. Sagutin ang limampung tanong na clue check sa ibaba ng video. Good luck sa exam mo.']] }
   ];
 
   window.EPISODES = window.EPISODES || [];
   window.EPISODES.push({
-    id: 'ep8', n: 8, dom: 'all', title: ['Hanapin ang Clue', 'Find the Clue'], sub: 'Bonus · all 111 services, clue words and distractor traps',
+    id: 'ep8', n: 8, dom: 'all', title: ['Hanapin ang Clue', 'Find the Clue'], sub: 'Bonus · all 111 services + frameworks, concepts, clue words and traps',
     scenes: S,
     quiz: [
       { q: 'A retailer\'s traffic triples every weekend, and its fleet must grow for the weekend and shrink on Monday without anyone acting. Which concept?', o: ['Elasticity', 'Agility', 'Fault tolerance', 'Durability'], a: 0, why: 'Capacity follows demand, both ways, automatically → elasticity.' },
@@ -273,7 +403,17 @@
       { q: 'Employees must only launch pre-approved, standardized infrastructure products. Which service?', o: ['AWS Service Catalog', 'AWS Marketplace', 'AWS Control Tower', 'AWS CloudFormation'], a: 0, why: 'Approved catalog → Service Catalog.' },
       { q: 'Which service shows scheduled AWS maintenance that will affect the company\'s EC2 instances?', o: ['AWS Health Dashboard', 'Amazon CloudWatch', 'AWS Trusted Advisor', 'AWS Config'], a: 0, why: 'AWS events affecting YOU → Health Dashboard.' },
       { q: 'A company needs to raise the maximum number of EC2 instances it can run in a Region. Where?', o: ['Service Quotas', 'AWS Budgets', 'AWS Organizations', 'AWS License Manager'], a: 0, why: 'Limits → Service Quotas.' },
-      { q: 'A question asks how to "track who deleted a file". Which option is the "wrong question" trap?', o: ['Enable encryption on the bucket', 'Review AWS CloudTrail logs', 'Check CloudTrail data events for S3', 'Look up the DeleteObject event'], a: 0, why: 'Encryption is a good idea that answers a question nobody asked.' }
+      { q: 'A question asks how to "track who deleted a file". Which option is the "wrong question" trap?', o: ['Enable encryption on the bucket', 'Review AWS CloudTrail logs', 'Check CloudTrail data events for S3', 'Look up the DeleteObject event'], a: 0, why: 'Encryption is a good idea that answers a question nobody asked.' },
+      { q: 'A design principle says "test recovery procedures". Which Well-Architected pillar?', o: ['Reliability', 'Operational excellence', 'Security', 'Sustainability'], a: 0, why: 'Recover from failure: Multi-AZ, automatic recovery, tested backups.' },
+      { q: '"Mechanical sympathy" is a design principle of which pillar?', o: ['Performance efficiency', 'Cost optimization', 'Reliability', 'Operational excellence'], a: 0, why: 'Right resource for the job → performance efficiency.' },
+      { q: 'Which AWS CAF perspective helps close a cloud skills gap through training?', o: ['People', 'Platform', 'Governance', 'Operations'], a: 0, why: 'Training, skills, culture → People.' },
+      { q: 'Which is one of the four AWS CAF business outcomes?', o: ['Improved ESG performance', 'Guaranteed zero downtime', 'Elimination of all IT staff', 'Free data transfer'], a: 0, why: 'Reduced business risk, improved ESG, increased revenue, increased operational efficiency.' },
+      { q: 'A company replaces its self-managed email server with a SaaS email product. Which migration strategy?', o: ['Repurchase', 'Rehost', 'Replatform', 'Retain'], a: 0, why: 'Switch to SaaS → repurchase ("drop and shop").' },
+      { q: 'Which resource gives AWS-vetted strategies, guides and patterns for migrations and architectures?', o: ['AWS Prescriptive Guidance', 'AWS Artifact', 'AWS Health API', 'AWS Budgets'], a: 0, why: 'Proven patterns and step-by-step guides → Prescriptive Guidance.' },
+      { q: 'Which is a benefit of being an AWS Partner?', o: ['Partner training, certification, events and volume discounts', 'Free AWS Enterprise Support', 'Unlimited free data transfer', 'Exemption from the shared responsibility model'], a: 0, why: 'The guide names training and certification, events and volume discounts.' },
+      { q: 'A company wants AWS health events delivered automatically into its own ticketing system. What should it use?', o: ['AWS Health API', 'AWS Trusted Advisor', 'Amazon Inspector', 'AWS Artifact'], a: 0, why: 'Programmatic health events → Health API.' },
+      { q: 'Which support plan includes a designated Technical Account Manager?', o: ['AWS Enterprise Support', 'AWS Business Support+', 'Basic Support', 'AWS re:Post'], a: 0, why: 'TAM → Enterprise Support or above (Unified Operations).' },
+      { q: 'Which S3 storage class is best for data with unknown or changing access patterns?', o: ['S3 Intelligent-Tiering', 'S3 One Zone-IA', 'S3 Glacier Deep Archive', 'S3 Express One Zone'], a: 0, why: 'Unknown pattern → Intelligent-Tiering.' }
     ]
   });
 })();
